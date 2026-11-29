@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='utf-8'?>
 <CodeMetricsReport>
   <Label>v2.0</Label>
-  <Generated>2026-11-29T20:44:31</Generated>
+  <Generated>2026-11-29T22:39:46</Generated>
   <Targets>
-    <Target Name="/Users/averake/Documents/Study/ВШЭ/ТРПО/project">
+    <Target Name="/private/tmp/arenda-merge">
       <Modules>
         <Module Name="src.__init__">
           <Sloc>0</Sloc>
@@ -30,12 +30,12 @@
           <Mi>26.9</Mi>
         </Module>
         <Module Name="src.description">
-          <Sloc>45</Sloc>
+          <Sloc>48</Sloc>
           <Executable>0</Executable>
-          <Comments>45</Comments>
+          <Comments>48</Comments>
           <Cc>1</Cc>
           <Halstead>0.0</Halstead>
-          <Mi>63.8</Mi>
+          <Mi>63.2</Mi>
         </Module>
         <Module Name="src.domain.__init__">
           <Sloc>36</Sloc>
@@ -188,12 +188,12 @@
           <Type Name="RentalRegistry" />
         </Module>
         <Module Name="src.reports">
-          <Sloc>74</Sloc>
-          <Executable>23</Executable>
-          <Comments>9</Comments>
-          <Cc>13</Cc>
-          <Halstead>2928.7</Halstead>
-          <Mi>33.2</Mi>
+          <Sloc>90</Sloc>
+          <Executable>30</Executable>
+          <Comments>10</Comments>
+          <Cc>16</Cc>
+          <Halstead>3641.6</Halstead>
+          <Mi>30.3</Mi>
           <Type Name="RentalReport" />
         </Module>
         <Module Name="src.repository">

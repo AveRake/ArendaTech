@@ -1,7 +1,7 @@
 {
   "label": "v2.0",
-  "generated": "2026-11-29T20:44:31",
-  "root": "/Users/averake/Documents/Study/ВШЭ/ТРПО/project",
+  "generated": "2026-11-29T22:39:46",
+  "root": "/private/tmp/arenda-merge",
   "config": {
     "CA1501": 3.0,
     "CA1502": 10.0,
@@ -10,11 +10,11 @@
   },
   "summary": {
     "modules": 34,
-    "sloc": 2488,
-    "executable": 1199,
-    "comments": 431,
+    "sloc": 2507,
+    "executable": 1206,
+    "comments": 435,
     "classes": 46,
-    "functions": 229,
+    "functions": 231,
     "min_mi": 22.3,
     "max_cc": 10,
     "violations": 0
@@ -120,12 +120,12 @@
     {
       "name": "src.description",
       "path": "src/description.py",
-      "sloc": 45,
+      "sloc": 48,
       "executable": 0,
-      "comments": 45,
+      "comments": 48,
       "cc": 1,
       "halstead": 0.0,
-      "mi": 63.8,
+      "mi": 63.2,
       "zone": "зелёная",
       "functions": [],
       "classes": []
@@ -1751,12 +1751,12 @@
     {
       "name": "src.reports",
       "path": "src/reports.py",
-      "sloc": 74,
-      "executable": 23,
-      "comments": 9,
-      "cc": 13,
-      "halstead": 2928.7,
-      "mi": 33.2,
+      "sloc": 90,
+      "executable": 30,
+      "comments": 10,
+      "cc": 16,
+      "halstead": 3641.6,
+      "mi": 30.3,
       "zone": "зелёная",
       "functions": [
         {
@@ -1770,18 +1770,34 @@
         {
           "name": "statistics",
           "line": 21,
-          "sloc": 30,
+          "sloc": 32,
           "cc": 10,
-          "halstead": 1528.7,
-          "mi": 44.1
+          "halstead": 1630.4,
+          "mi": 43.3
+        },
+        {
+          "name": "_category_counts",
+          "line": 54,
+          "sloc": 4,
+          "cc": 2,
+          "halstead": 135.9,
+          "mi": 71.7
+        },
+        {
+          "name": "active_issues",
+          "line": 60,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 55.4,
+          "mi": 81.1
         },
         {
           "name": "to_text",
-          "line": 53,
-          "sloc": 22,
-          "cc": 4,
-          "halstead": 818.9,
-          "mi": 49.8
+          "line": 64,
+          "sloc": 27,
+          "cc": 6,
+          "halstead": 1032.9,
+          "mi": 46.9
         }
       ],
       "classes": [

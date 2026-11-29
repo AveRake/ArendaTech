@@ -33,6 +33,7 @@ class RentalReport:
         popular = Counter(
             unit.model.name for request in requests for unit in request.units
         )
+        by_category = self._category_counts()
         return {
             "requests_total": len(requests),
             "requests_by_status": dict(by_status),
@@ -43,11 +44,21 @@ class RentalReport:
             "fines_total": round(fines_total, 2),
             "fines_unpaid": round(fines_unpaid, 2),
             "popular_models": popular.most_common(3),
+            "by_category": dict(by_category),
             "units_total": len(self._registry.units()),
             "units_available": sum(
                 1 for unit in self._registry.units() if unit.is_available()
             ),
         }
+
+    def _category_counts(self) -> dict:
+        return dict(Counter(
+            unit.model.category.name for unit in self._registry.units()
+        ))
+
+    ## @brief Открытые выдачи
+    def active_issues(self) -> list:
+        return self._registry.active_issues()
 
     ## @brief Текстовое представление отчёта
     def to_text(self) -> str:
@@ -67,6 +78,11 @@ class RentalReport:
             f"Единиц техники: {stats['units_total']}, "
             f"доступно: {stats['units_available']}",
         ]
+        if stats["by_category"]:
+            lines.append("Категории: " + ", ".join(
+                f"{name} — {count} ед."
+                for name, count in stats["by_category"].items()
+            ))
         if stats["popular_models"]:
             lines.append("Популярные модели: " + ", ".join(
                 f"{name} ({count})" for name, count in stats["popular_models"]
