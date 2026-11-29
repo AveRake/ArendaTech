@@ -1,0 +1,56 @@
+@startuml
+' Компонентная схема ПК «АрендаТех» (версия 2.0)
+skinparam componentStyle rectangle
+skinparam packageStyle rectangle
+
+package "Интерфейсы" {
+  [CLI\nsrc.cli] as CLI
+  [Веб-адаптер\nweb.app] as WEB
+}
+
+package "Сервисный слой" {
+  [Фасад RentalService\nsrc.service] as SERVICE
+  [Сценарии заявок\nsrc.requests] as REQ
+  [Сценарии выдач\nsrc.issues] as ISS
+  [Ценообразование\nsrc.pricing] as PRICE
+  [Штрафы\nsrc.fines] as FINES
+  [Отчёты\nsrc.reports] as REPORT
+}
+
+package "Домен" {
+  [Пользователи\npeople] as PEOPLE
+  [Техника\nequipment] as EQUIP
+  [Заявки / выдачи\nrequest, issue] as REQDOM
+  [Штрафы / уведомления\nfine, notification] as FINEDOM
+}
+
+package "Инфраструктура" {
+  [Реестр\nsrc.registry] as REG
+  [JSON-хранилище\nsrc.repository] as REPO
+  [Сериализация\nsrc.serialization] as SER
+  [Проверка прав\nsrc.security] as SEC
+}
+
+CLI --> SERVICE
+WEB --> SERVICE
+SERVICE --> REQ
+SERVICE --> ISS
+REQ --> PRICE
+REQ --> REG
+REQ --> SEC
+ISS --> FINES
+ISS --> REG
+ISS --> SEC
+SERVICE --> REPORT
+REPORT --> REG
+REG --> PEOPLE
+REG --> EQUIP
+REG --> REQDOM
+REG --> FINEDOM
+REPO --> SER
+SER --> PEOPLE
+SER --> EQUIP
+SER --> REQDOM
+SER --> FINEDOM
+SERVICE --> REPO
+@enduml

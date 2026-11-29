@@ -1,0 +1,330 @@
+<?xml version='1.0' encoding='utf-8'?>
+<CodeMetricsReport>
+  <Label>v2.0</Label>
+  <Generated>2026-11-29T20:44:31</Generated>
+  <Targets>
+    <Target Name="/Users/averake/Documents/Study/ВШЭ/ТРПО/project">
+      <Modules>
+        <Module Name="src.__init__">
+          <Sloc>0</Sloc>
+          <Executable>0</Executable>
+          <Comments>0</Comments>
+          <Cc>1</Cc>
+          <Halstead>0.0</Halstead>
+          <Mi>100.0</Mi>
+        </Module>
+        <Module Name="src.cli">
+          <Sloc>64</Sloc>
+          <Executable>34</Executable>
+          <Comments>10</Comments>
+          <Cc>4</Cc>
+          <Halstead>1968.8</Halstead>
+          <Mi>37.0</Mi>
+        </Module>
+        <Module Name="src.demo">
+          <Sloc>131</Sloc>
+          <Executable>66</Executable>
+          <Comments>10</Comments>
+          <Cc>5</Cc>
+          <Halstead>5506.1</Halstead>
+          <Mi>26.9</Mi>
+        </Module>
+        <Module Name="src.description">
+          <Sloc>45</Sloc>
+          <Executable>0</Executable>
+          <Comments>45</Comments>
+          <Cc>1</Cc>
+          <Halstead>0.0</Halstead>
+          <Mi>63.8</Mi>
+        </Module>
+        <Module Name="src.domain.__init__">
+          <Sloc>36</Sloc>
+          <Executable>9</Executable>
+          <Comments>8</Comments>
+          <Cc>1</Cc>
+          <Halstead>925.2</Halstead>
+          <Mi>45.1</Mi>
+        </Module>
+        <Module Name="src.domain.enums">
+          <Sloc>56</Sloc>
+          <Executable>27</Executable>
+          <Comments>11</Comments>
+          <Cc>1</Cc>
+          <Halstead>858.3</Halstead>
+          <Mi>41.2</Mi>
+          <Type Name="UserRole" />
+          <Type Name="RequestStatus" />
+          <Type Name="UnitStatus" />
+          <Type Name="ReturnCondition" />
+          <Type Name="FineReason" />
+        </Module>
+        <Module Name="src.domain.equipment">
+          <Sloc>133</Sloc>
+          <Executable>73</Executable>
+          <Comments>28</Comments>
+          <Cc>10</Cc>
+          <Halstead>3618.1</Halstead>
+          <Mi>27.4</Mi>
+          <Type Name="Category" />
+          <Type Name="EquipmentModel" />
+          <Type Name="EquipmentUnit" />
+        </Module>
+        <Module Name="src.domain.errors">
+          <Sloc>30</Sloc>
+          <Executable>10</Executable>
+          <Comments>10</Comments>
+          <Cc>1</Cc>
+          <Halstead>133.3</Halstead>
+          <Mi>52.8</Mi>
+          <Type Name="ValidationError" />
+          <Type Name="InvalidTransition" />
+          <Type Name="NotAvailableError" />
+          <Type Name="AccessDeniedError" />
+          <Type Name="NotFoundError" />
+        </Module>
+        <Module Name="src.domain.fine">
+          <Sloc>55</Sloc>
+          <Executable>30</Executable>
+          <Comments>12</Comments>
+          <Cc>2</Cc>
+          <Halstead>1265.9</Halstead>
+          <Mi>40.0</Mi>
+          <Type Name="Fine" />
+        </Module>
+        <Module Name="src.domain.issue">
+          <Sloc>68</Sloc>
+          <Executable>40</Executable>
+          <Comments>13</Comments>
+          <Cc>6</Cc>
+          <Halstead>1661.7</Halstead>
+          <Mi>36.7</Mi>
+          <Type Name="Issue" />
+        </Module>
+        <Module Name="src.domain.notification">
+          <Sloc>67</Sloc>
+          <Executable>37</Executable>
+          <Comments>12</Comments>
+          <Cc>5</Cc>
+          <Halstead>1758.5</Halstead>
+          <Mi>36.8</Mi>
+          <Type Name="Notification" />
+          <Type Name="NotificationJournal" />
+        </Module>
+        <Module Name="src.domain.people">
+          <Sloc>137</Sloc>
+          <Executable>71</Executable>
+          <Comments>37</Comments>
+          <Cc>9</Cc>
+          <Halstead>3884.1</Halstead>
+          <Mi>27.0</Mi>
+          <Type Name="Person" />
+          <Type Name="Student" />
+          <Type Name="Teacher" />
+          <Type Name="Guest" />
+          <Type Name="Employee" />
+        </Module>
+        <Module Name="src.domain.request">
+          <Sloc>151</Sloc>
+          <Executable>77</Executable>
+          <Comments>29</Comments>
+          <Cc>14</Cc>
+          <Halstead>4601.9</Halstead>
+          <Mi>24.9</Mi>
+          <Type Name="Request" />
+        </Module>
+        <Module Name="src.fines">
+          <Sloc>122</Sloc>
+          <Executable>55</Executable>
+          <Comments>20</Comments>
+          <Cc>10</Cc>
+          <Halstead>3445.0</Halstead>
+          <Mi>28.4</Mi>
+          <Type Name="FineContext" />
+          <Type Name="FineRule" />
+          <Type Name="OverdueRule" />
+          <Type Name="DamageRule" />
+          <Type Name="LossRule" />
+          <Type Name="FineCalculator" />
+        </Module>
+        <Module Name="src.issues">
+          <Sloc>89</Sloc>
+          <Executable>47</Executable>
+          <Comments>9</Comments>
+          <Cc>12</Cc>
+          <Halstead>3049.2</Halstead>
+          <Mi>31.5</Mi>
+          <Type Name="IssueDesk" />
+        </Module>
+        <Module Name="src.main">
+          <Sloc>18</Sloc>
+          <Executable>5</Executable>
+          <Comments>8</Comments>
+          <Cc>3</Cc>
+          <Halstead>208.9</Halstead>
+          <Mi>56.0</Mi>
+        </Module>
+        <Module Name="src.pricing">
+          <Sloc>140</Sloc>
+          <Executable>69</Executable>
+          <Comments>30</Comments>
+          <Cc>12</Cc>
+          <Halstead>3936.9</Halstead>
+          <Mi>26.4</Mi>
+          <Type Name="PriceContext" />
+          <Type Name="PriceBreakdown" />
+          <Type Name="DiscountRule" />
+          <Type Name="RoleDiscount" />
+          <Type Name="LongRentalDiscount" />
+          <Type Name="VolumeDiscount" />
+          <Type Name="PriceCalculator" />
+        </Module>
+        <Module Name="src.registry">
+          <Sloc>167</Sloc>
+          <Executable>110</Executable>
+          <Comments>13</Comments>
+          <Cc>15</Cc>
+          <Halstead>7653.6</Halstead>
+          <Mi>22.3</Mi>
+          <Type Name="RentalRegistry" />
+        </Module>
+        <Module Name="src.reports">
+          <Sloc>74</Sloc>
+          <Executable>23</Executable>
+          <Comments>9</Comments>
+          <Cc>13</Cc>
+          <Halstead>2928.7</Halstead>
+          <Mi>33.2</Mi>
+          <Type Name="RentalReport" />
+        </Module>
+        <Module Name="src.repository">
+          <Sloc>53</Sloc>
+          <Executable>31</Executable>
+          <Comments>7</Comments>
+          <Cc>2</Cc>
+          <Halstead>1734.8</Halstead>
+          <Mi>39.4</Mi>
+          <Type Name="RentalRepository" />
+          <Type Name="JsonRentalRepository" />
+        </Module>
+        <Module Name="src.requests">
+          <Sloc>85</Sloc>
+          <Executable>42</Executable>
+          <Comments>14</Comments>
+          <Cc>10</Cc>
+          <Halstead>2575.5</Halstead>
+          <Mi>32.7</Mi>
+          <Type Name="RequestDesk" />
+        </Module>
+        <Module Name="src.security">
+          <Sloc>17</Sloc>
+          <Executable>7</Executable>
+          <Comments>6</Comments>
+          <Cc>3</Cc>
+          <Halstead>272.0</Halstead>
+          <Mi>55.7</Mi>
+        </Module>
+        <Module Name="src.serialization.__init__">
+          <Sloc>9</Sloc>
+          <Executable>2</Executable>
+          <Comments>5</Comments>
+          <Cc>1</Cc>
+          <Halstead>70.3</Halstead>
+          <Mi>66.1</Mi>
+        </Module>
+        <Module Name="src.serialization.equipment">
+          <Sloc>52</Sloc>
+          <Executable>13</Executable>
+          <Comments>5</Comments>
+          <Cc>1</Cc>
+          <Halstead>1305.3</Halstead>
+          <Mi>40.6</Mi>
+        </Module>
+        <Module Name="src.serialization.issues">
+          <Sloc>67</Sloc>
+          <Executable>21</Executable>
+          <Comments>8</Comments>
+          <Cc>8</Cc>
+          <Halstead>2433.3</Halstead>
+          <Mi>35.4</Mi>
+        </Module>
+        <Module Name="src.serialization.people">
+          <Sloc>51</Sloc>
+          <Executable>23</Executable>
+          <Comments>7</Comments>
+          <Cc>9</Cc>
+          <Halstead>1857.1</Halstead>
+          <Mi>38.7</Mi>
+        </Module>
+        <Module Name="src.serialization.requests">
+          <Sloc>55</Sloc>
+          <Executable>17</Executable>
+          <Comments>5</Comments>
+          <Cc>5</Cc>
+          <Halstead>1632.0</Halstead>
+          <Mi>38.9</Mi>
+        </Module>
+        <Module Name="src.serialization.state">
+          <Sloc>86</Sloc>
+          <Executable>43</Executable>
+          <Comments>7</Comments>
+          <Cc>19</Cc>
+          <Halstead>3804.6</Halstead>
+          <Mi>30.2</Mi>
+        </Module>
+        <Module Name="src.service">
+          <Sloc>146</Sloc>
+          <Executable>70</Executable>
+          <Comments>14</Comments>
+          <Cc>10</Cc>
+          <Halstead>5579.6</Halstead>
+          <Mi>25.2</Mi>
+          <Type Name="RentalService" />
+        </Module>
+        <Module Name="web.__init__">
+          <Sloc>5</Sloc>
+          <Executable>0</Executable>
+          <Comments>5</Comments>
+          <Cc>1</Cc>
+          <Halstead>0.0</Halstead>
+          <Mi>84.6</Mi>
+        </Module>
+        <Module Name="web.app">
+          <Sloc>19</Sloc>
+          <Executable>6</Executable>
+          <Comments>7</Comments>
+          <Cc>2</Cc>
+          <Halstead>220.8</Halstead>
+          <Mi>55.4</Mi>
+        </Module>
+        <Module Name="web.application">
+          <Sloc>153</Sloc>
+          <Executable>75</Executable>
+          <Comments>13</Comments>
+          <Cc>19</Cc>
+          <Halstead>7409.1</Halstead>
+          <Mi>22.7</Mi>
+          <Type Name="RentalWebApp" />
+        </Module>
+        <Module Name="web.handlers">
+          <Sloc>66</Sloc>
+          <Executable>43</Executable>
+          <Comments>6</Comments>
+          <Cc>11</Cc>
+          <Halstead>3066.8</Halstead>
+          <Mi>34.4</Mi>
+          <Type Name="RentalRequestHandler" />
+        </Module>
+        <Module Name="web.server">
+          <Sloc>41</Sloc>
+          <Executable>23</Executable>
+          <Comments>8</Comments>
+          <Cc>2</Cc>
+          <Halstead>986.5</Halstead>
+          <Mi>43.6</Mi>
+          <Type Name="RentalHTTPServer" />
+        </Module>
+      </Modules>
+    </Target>
+  </Targets>
+  <RuleViolations />
+</CodeMetricsReport>

@@ -1,0 +1,36 @@
+@startuml
+' Прецеденты администратора и техника
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor "Администратор" as Admin
+actor "Техник" as Tech
+actor "Email/SMS" as Notify <<system>>
+
+rectangle "ПК «АрендаТех» — пункт выдачи" {
+  usecase "UC01 Авторизация" as UC01
+  usecase "UC09 Обработка заявок" as UC09
+  usecase "UC10 Выдача техники" as UC10
+  usecase "UC11 Приём возврата" as UC11
+  usecase "UC12 Оценка состояния" as UC12
+  usecase "UC13 Начисление штрафа" as UC13
+  usecase "UC14 Отчёты" as UC14
+  usecase "UC15 Уведомление" as UC15
+}
+
+Admin --> UC09
+Admin --> UC10
+Admin --> UC11
+Admin --> UC14
+Tech --> UC10
+Tech --> UC11
+Tech --> UC12
+UC09 ..> UC01 : <<include>>
+UC09 ..> UC15 : <<include>>
+UC10 ..> UC15 : <<include>>
+UC11 ..> UC12 : <<include>>
+UC11 ..> UC15 : <<include>>
+UC12 ..> UC13 : <<extend>>\nпри повреждении
+UC15 --> Notify
+@enduml

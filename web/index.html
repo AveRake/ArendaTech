@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>АрендаТех — аренда техники для вуза</title>
+  <style>
+    :root {
+      --ink: #16202b;
+      --muted: #677585;
+      --line: #dfe5ec;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --primary: #1f4e8c;
+      --primary-dark: #173d70;
+      --accent: #c9a227;
+      --ok: #1d7a4c;
+      --error: #b3261e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 28px 0 24px;
+    }
+    .wrap { width: min(1100px, 92vw); margin: 0 auto; }
+    .brand { display: flex; align-items: baseline; gap: 14px; }
+    .brand h1 { margin: 0; font-size: 30px; letter-spacing: .2px; }
+    .brand span { opacity: .8; font-size: 15px; }
+    .brand:after { content: ""; }
+    header p { margin: 8px 0 0; opacity: .85; font-size: 15px; }
+    main { padding: 26px 0 48px; }
+    .grid { display: grid; grid-template-columns: 380px 1fr; gap: 22px; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 6px 18px rgba(22, 32, 43, .05);
+    }
+    h2 { margin: 0 0 16px; font-size: 19px; }
+    label { display: block; font-size: 13px; color: var(--muted); margin: 14px 0 6px; }
+    input, select {
+      width: 100%; padding: 11px 12px; border: 1px solid var(--line);
+      border-radius: 9px; font-size: 15px; background: #fbfcfe; color: var(--ink);
+    }
+    input:focus, select:focus { outline: 2px solid #b9cde8; border-color: var(--primary); }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    button {
+      margin-top: 18px; width: 100%; padding: 12px; border: 0; border-radius: 9px;
+      background: var(--primary); color: #fff; font-size: 15px; cursor: pointer;
+    }
+    button:hover { background: var(--primary-dark); }
+    button:disabled { opacity: .6; cursor: wait; }
+    .catalog { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 12px; }
+    .model { border: 1px solid var(--line); border-radius: 11px; padding: 14px; background: #fbfcfe; }
+    .model h3 { margin: 0 0 6px; font-size: 15px; }
+    .model .cat { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .6px; }
+    .model .spec { color: var(--muted); font-size: 13px; margin: 8px 0; min-height: 34px; }
+    .model .price { font-weight: 700; color: var(--primary); }
+    .model .stock { float: right; font-size: 12px; color: var(--ok); }
+    .result { margin-top: 22px; display: none; }
+    .result.show { display: block; }
+    .result h3 { margin: 0 0 8px; font-size: 17px; }
+    .result .sum { font-size: 26px; font-weight: 700; color: var(--primary); margin: 6px 0 12px; }
+    .result table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .result td { padding: 6px 0; border-bottom: 1px solid var(--line); }
+    .result td:last-child { text-align: right; font-weight: 600; }
+    .error { color: var(--error); font-size: 14px; margin-top: 12px; min-height: 20px; }
+    .hint { color: var(--muted); font-size: 12px; margin-top: 10px; }
+    footer { color: var(--muted); font-size: 12px; text-align: center; padding: 18px 0 30px; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><h1>АрендаТех</h1><span>сервис аренды техники для учебных учреждений</span></div>
+    <p>Ноутбуки, проекторы и фототехника для преподавателей и студентов</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+    <section class="card">
+      <h2>Оформить заявку</h2>
+      <form id="request-form">
+        <label for="full_name">ФИО</label>
+        <input id="full_name" name="full_name" placeholder="Иванов Иван Иванович" required>
+
+        <label for="role">Роль</label>
+        <select id="role" name="role">
+          <option value="student">Студент — скидка 10%</option>
+          <option value="teacher">Преподаватель — скидка 5%</option>
+          <option value="guest">Гость — без скидки по роли</option>
+        </select>
+
+        <label for="model_id">Модель техники</label>
+        <select id="model_id" name="model_id" required></select>
+
+        <div class="row">
+          <div>
+            <label for="start_date">Дата начала</label>
+            <input id="start_date" name="start_date" type="date" required>
+          </div>
+          <div>
+            <label for="days">Срок, суток</label>
+            <input id="days" name="days" type="number" min="1" max="30" value="3" required>
+          </div>
+        </div>
+
+        <button id="submit" type="submit">Отправить заявку</button>
+        <div class="hint">Скидки применяются автоматически: роль, срок аренды, объём заказа.</div>
+        <div class="error" id="error"></div>
+      </form>
+
+      <div class="result" id="result">
+        <h3>Заявка создана</h3>
+        <div class="sum" id="result-total"></div>
+        <table>
+          <tr><td>Номер заявки</td><td id="result-id"></td></tr>
+          <tr><td>Модель</td><td id="result-model"></td></tr>
+          <tr><td>Инвентарный номер</td><td id="result-unit"></td></tr>
+          <tr><td>Период</td><td id="result-period"></td></tr>
+          <tr><td>Стоимость без скидок</td><td id="result-subtotal"></td></tr>
+          <tr><td>Скидки</td><td id="result-discounts"></td></tr>
+          <tr><td>Статус</td><td id="result-status"></td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Каталог техники</h2>
+      <div class="catalog" id="catalog"></div>
+    </section>
+  </div>
+</main>
+
+<footer>ПК «АрендаТех» · версия 2.0 · НИУ ВШЭ, МИЭМ · 2026</footer>
+
+<script>
+const money = value => new Intl.NumberFormat("ru-RU",
+  { style: "currency", currency: "RUB", maximumFractionDigits: 2 }).format(value);
+
+function tomorrow() {
+  const d = new Date();
+  d.setDate(d.getDate() + 1);
+  return d.toISOString().slice(0, 10);
+}
+
+async function loadCatalog() {
+  const response = await fetch("/api/models");
+  const data = await response.json();
+  const select = document.getElementById("model_id");
+  const catalog = document.getElementById("catalog");
+  select.innerHTML = "";
+  catalog.innerHTML = "";
+  for (const model of data.models) {
+    const option = document.createElement("option");
+    option.value = model.id;
+    option.textContent = `${model.name} — ${money(model.daily_rate)}/сут.`;
+    select.appendChild(option);
+
+    const card = document.createElement("article");
+    card.className = "model";
+    card.innerHTML = `
+      <span class="stock">свободно ${model.units_available} из ${model.units_total}</span>
+      <div class="cat">${model.category}</div>
+      <h3>${model.name}</h3>
+      <div class="spec">${model.characteristics}</div>
+      <div class="price">${money(model.daily_rate)} / сутки</div>`;
+    catalog.appendChild(card);
+  }
+}
+
+document.getElementById("request-form").addEventListener("submit", async event => {
+  event.preventDefault();
+  const button = document.getElementById("submit");
+  const error = document.getElementById("error");
+  const result = document.getElementById("result");
+  error.textContent = "";
+  result.classList.remove("show");
+  button.disabled = true;
+  try {
+    const payload = {
+      full_name: document.getElementById("full_name").value,
+      role: document.getElementById("role").value,
+      model_id: Number(document.getElementById("model_id").value),
+      start_date: document.getElementById("start_date").value,
+      days: Number(document.getElementById("days").value),
+    };
+    const response = await fetch("/api/requests", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Не удалось создать заявку");
+    document.getElementById("result-total").textContent = money(data.total);
+    document.getElementById("result-id").textContent = data.id;
+    document.getElementById("result-model").textContent = data.model;
+    document.getElementById("result-unit").textContent = data.inventory_number;
+    document.getElementById("result-period").textContent =
+      `${data.start_date} — ${data.end_date} (${data.days} сут.)`;
+    document.getElementById("result-subtotal").textContent = money(data.subtotal);
+    document.getElementById("result-discounts").textContent =
+      data.discounts.length ? data.discounts.join("; ") : "нет";
+    document.getElementById("result-status").textContent = data.status;
+    result.classList.add("show");
+    await loadCatalog();
+  } catch (err) {
+    error.textContent = err.message;
+  } finally {
+    button.disabled = false;
+  }
+});
+
+document.getElementById("start_date").value = tomorrow();
+loadCatalog();
+</script>
+</body>
+</html>

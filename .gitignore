@@ -7,3 +7,9 @@ docs/
 .DS_Store
 .vscode/
 docs/Doxyfile.bak
+data/
+.pytest_cache/
+results/lab5_coverage_html/
+results/*.pstats
+.coverage
+coverage.xml

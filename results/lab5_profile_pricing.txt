@@ -1,0 +1,25 @@
+Итераций: 100000
+Всего вызовов: 2329988
+Время профиля: 0.422 с
+Контрольная сумма: 655967602.5
+
+         2329988 function calls in 0.422 seconds
+
+   Ordered by: cumulative time
+   List reduced from 20 to 12 due to restriction <12>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.020    0.020    0.448    0.448 /Users/averake/Documents/Study/ВШЭ/ТРПО/project/testing/profile_app.py:28(run)
+   100000    0.146    0.000    0.428    0.000 /Users/averake/Documents/Study/ВШЭ/ТРПО/project/src/pricing.py:111(calculate)
+   100000    0.022    0.000    0.087    0.000 /Users/averake/Documents/Study/ВШЭ/ТРПО/project/src/pricing.py:101(subtotal)
+   476662    0.062    0.000    0.062    0.000 {built-in method builtins.round}
+   100000    0.019    0.000    0.048    0.000 {built-in method builtins.sum}
+   100000    0.017    0.000    0.040    0.000 /Users/averake/Documents/Study/ВШЭ/ТРПО/project/src/pricing.py:65(discount)
+   176662    0.029    0.000    0.038    0.000 /Users/averake/Documents/Study/ВШЭ/ТРПО/project/src/pricing.py:57(describe)
+   200000    0.021    0.000    0.029    0.000 /Users/averake/Documents/Study/ВШЭ/ТРПО/project/src/pricing.py:104(<genexpr>)
+   100000    0.022    0.000    0.022    0.000 <string>:2(__init__)
+   100000    0.012    0.000    0.017    0.000 {built-in method builtins.getattr}
+   100000    0.010    0.000    0.014    0.000 /Users/averake/Documents/Study/ВШЭ/ТРПО/project/src/pricing.py:84(discount)
+   176662    0.011    0.000    0.011    0.000 {method 'append' of 'list' objects}
+
+

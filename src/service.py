@@ -1,73 +1,146 @@
 ## @file service.py
-#  @brief Сервисный слой приложения «АрендаТех»
-#  @author Арсланов В.Д.
-#  @date 2025-01-01
-#  @version 1.0
+#  @brief Фасад сервисного слоя «АрендаТех»
+#  @author Ильин А.С.
+#  @date 2026-10-05
+#  @version 2.0
 #
-#  @par Использует файл:
-#  - @ref domain.py
-#
-#  @par Содержит классы:
-#  - @ref RentalService
+#  @details Фасад только делегирует вызовы сценариям RequestDesk и
+#  IssueDesk; данные хранит RentalRegistry, права проверяет require_staff.
 
-from typing import List
 from .domain import (
-    Student, Teacher, EquipmentModel, EquipmentUnit,
-    Request, Issue, Fine, Notification
+    Category, Employee, EquipmentModel, EquipmentUnit,
+    NotificationJournal, RequestStatus, Student, Teacher, UserRole,
 )
+from .fines import FineCalculator
+from .issues import IssueDesk
+from .pricing import PriceCalculator
+from .registry import RentalRegistry
+from .repository import JsonRentalRepository
+from .reports import RentalReport
+from .requests import RequestDesk
 
 
 ## @brief Сервис аренды техники
-#  @details Содержит бизнес-логику: создание заявок, выдачу, возврат,
-#  начисление штрафов и уведомления.
 class RentalService:
-    ## @brief Конструктор
-    def __init__(self):
-        self._requests: List[Request] = []  ##< Список заявок
-        self._issues: List[Issue] = []      ##< Список выдач
-        self._fines: List[Fine] = []        ##< Список штрафов
+    def __init__(self, pricing=None, fines=None, journal=None,
+                 registry=None, repository=None):
+        self._registry = registry or RentalRegistry()
+        self._journal = journal or NotificationJournal()
+        self._pricing = pricing or PriceCalculator()
+        self._fines = fines or FineCalculator()
+        self._repository = repository
+        self._request_desk = RequestDesk(
+            self._registry, self._pricing, self._journal
+        )
+        self._issue_desk = IssueDesk(
+            self._registry, self._fines, self._journal
+        )
 
-    ## @brief Создать заявку на аренду
-    #  @param user Пользователь
-    #  @param units Единицы техники
-    #  @param start_date Дата начала
-    #  @param end_date Дата окончания
-    #  @return Созданная заявка
-    def create_request(self, user, units: List[EquipmentUnit],
-                       start_date: str, end_date: str) -> Request:
-        req = Request(len(self._requests) + 1, user, units,
-                      start_date, end_date, "На рассмотрении")
-        self._requests.append(req)
-        return req
+    @property
+    def registry(self) -> RentalRegistry:
+        return self._registry
 
-    ## @brief Одобрить заявку и выдать технику
-    #  @param request Заявка
-    #  @param issue_date Дата выдачи
-    #  @return Созданная запись выдачи
-    def issue_equipment(self, request: Request, issue_date: str) -> Issue:
-        request.approve()
-        issue = Issue(len(self._issues) + 1, request, issue_date)
-        self._issues.append(issue)
-        return issue
+    @property
+    def journal(self) -> NotificationJournal:
+        return self._journal
 
-    ## @brief Вернуть технику
-    #  @param issue Запись выдачи
-    #  @param return_date Дата возврата
-    #  @param condition Состояние
-    #  @param fine_amount Сумма штрафа (0, если нет)
-    def return_equipment(self, issue: Issue, return_date: str,
-                         condition: str, fine_amount: float = 0.0) -> None:
-        issue.close(return_date, condition)
-        if fine_amount > 0:
-            fine = Fine(len(self._fines) + 1, "Повреждение", fine_amount)
-            self._fines.append(fine)
+    @property
+    def pricing(self) -> PriceCalculator:
+        return self._pricing
 
-    ## @brief Проверить корректность дат на аренды
-    #  @details Дата начала должна быть строго раньше даты окончания.
-    #  @param start_date Дата начала аренды
-    #  @param end_date Дата окончания аренды
-    #  @return True, если даты корректны, иначе False
-    def validate_dates(self, start_date: str, end_date: str) -> bool:
-        if not start_date or not end_date:
-            return False
-        return start_date < end_date
+    @property
+    def repository(self):
+        return self._repository
+
+    @repository.setter
+    def repository(self, value) -> None:
+        self._repository = value
+
+    # --- заявки -------------------------------------------------------
+    def create_request(self, user, units, start_date, end_date):
+        return self._request_desk.create(user, units, start_date, end_date)
+
+    def approve_request(self, request, employee):
+        return self._request_desk.approve(request, employee)
+
+    def reject_request(self, request, employee, reason: str = ""):
+        return self._request_desk.reject(request, employee, reason)
+
+    # --- выдачи -------------------------------------------------------
+    def issue_equipment(self, request, employee, issue_date=None):
+        return self._issue_desk.issue(request, employee, issue_date)
+
+    def return_equipment(self, issue, employee, return_date, condition):
+        return self._issue_desk.return_equipment(
+            issue, employee, return_date, condition
+        )
+
+    # --- отчёты -------------------------------------------------------
+    def report(self) -> RentalReport:
+        return RentalReport(self._registry)
+
+    # --- настройка каталога -------------------------------------------
+    def add_student(self, fio, email, phone, student_id, group, faculty):
+        person = Student(
+            self._registry.next_id("person"), fio, email, phone,
+            student_id, group, faculty,
+        )
+        return self._registry.add_person(person)
+
+    def add_teacher(self, fio, email, phone, department, position):
+        person = Teacher(
+            self._registry.next_id("person"), fio, email, phone,
+            department, position,
+        )
+        return self._registry.add_person(person)
+
+    def add_employee(self, fio, email, phone, employee_id,
+                     role=UserRole.ADMINISTRATOR):
+        person = Employee(
+            self._registry.next_id("person"), fio, email, phone,
+            employee_id, role,
+        )
+        return self._registry.add_person(person)
+
+    def add_category(self, name, damage_coefficient=0.5) -> Category:
+        existing = {category.id for category in self._registry.categories()}
+        return Category(max(existing, default=0) + 1, name,
+                        damage_coefficient)
+
+    def add_model(self, name, category, characteristics, daily_rate):
+        model = EquipmentModel(
+            self._registry.next_id("model"), name, category,
+            characteristics, daily_rate,
+        )
+        return self._registry.add_model(model)
+
+    def add_unit(self, model, inventory_number):
+        unit = EquipmentUnit(
+            self._registry.next_id("unit"), inventory_number, model
+        )
+        return self._registry.add_unit(unit)
+
+    # --- сохранение ---------------------------------------------------
+    def save(self, path=None):
+        repository = self._repository or JsonRentalRepository(
+            path or "data/rental_state.json"
+        )
+        repository.save(self._registry, self._journal)
+        return repository
+
+    def load(self, path=None):
+        repository = self._repository or JsonRentalRepository(
+            path or "data/rental_state.json"
+        )
+        self._registry, self._journal = repository.load()
+        self._request_desk = RequestDesk(
+            self._registry, self._pricing, self._journal
+        )
+        self._issue_desk = IssueDesk(
+            self._registry, self._fines, self._journal
+        )
+        self._repository = repository
+        return self
+
+    def status_of(self, request) -> RequestStatus:
+        return request.status

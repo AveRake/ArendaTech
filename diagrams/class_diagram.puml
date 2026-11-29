@@ -1,0 +1,105 @@
+@startuml
+' Модель предметной области ПК «АрендаТех» (версия 2.0)
+skinparam classAttributeIconSize 0
+hide empty members
+
+class Person {
+  -id: int
+  -fio: str
+  -email: str
+  -phone: str
+  +role: UserRole
+  +set_email(email): bool
+}
+
+class Student {
+  -student_id: str
+  -group: str
+  -faculty: str
+}
+
+class Teacher {
+  -department: str
+  -position: str
+}
+
+class Employee {
+  -employee_id: str
+  -role: UserRole
+}
+
+class Category {
+  -id: int
+  -name: str
+  -damage_coefficient: float
+}
+
+class EquipmentModel {
+  -id: int
+  -name: str
+  -characteristics: str
+  -daily_rate: float
+}
+
+class EquipmentUnit {
+  -id: int
+  -inventory_number: str
+  -status: UnitStatus
+  +is_available(): bool
+  +mark_issued()
+  +apply_return(condition)
+}
+
+class Request {
+  -id: int
+  -start_date: date
+  -end_date: date
+  -status: RequestStatus
+  -price: PriceBreakdown
+  +days: int
+  +transition(status)
+  +overlaps(start, end): bool
+}
+
+class Issue {
+  -id: int
+  -issue_date: date
+  -return_date: date
+  -condition: ReturnCondition
+  +close(date, condition)
+  +overdue_days(date): int
+}
+
+class Fine {
+  -id: int
+  -reason: FineReason
+  -amount: float
+  -paid: bool
+  +pay()
+}
+
+class Notification {
+  -id: int
+  -message: str
+  -date: date
+}
+
+class PriceBreakdown {
+  +subtotal: float
+  +total: float
+  +discount_amount: float
+  +lines: tuple
+}
+
+Person <|-- Student
+Person <|-- Teacher
+Person <|-- Employee
+Category "1" -- "0..*" EquipmentModel
+EquipmentModel "1" -- "0..*" EquipmentUnit
+Person "1" -- "0..*" Request : оформляет
+Request "1" *-- "1..*" EquipmentUnit : содержит
+Request "1" -- "0..1" Issue : порождает
+Request "1" -- "0..1" PriceBreakdown : стоимость
+Issue "1" -- "0..*" Fine : штрафы
+Person "1" -- "0..*" Notification : получает
+@enduml

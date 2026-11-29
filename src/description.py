@@ -3,28 +3,43 @@
 #
 #  @details Программный комплекс предназначен для автоматизации выдачи
 #  во временное пользование технических средств (ноутбуков, проекторов,
-#  фото-/видеотехники) студентам и преподавателям.
+#  фото-/видеотехники) студентам и преподавателям. Версия 2.0 включает
+#  расчёт стоимости со скидками, штрафы, жизненный цикл заявки,
+#  JSON-хранилище, интерфейс командной строки и веб-адаптер.
 #
-#  @par Использует классы:
-#  - @ref Person
-#  - @ref Student
-#  - @ref Teacher
-#  - @ref Administrator
-#  - @ref Technician
-#  - @ref EquipmentModel
-#  - @ref EquipmentUnit
-#  - @ref Request
-#  - @ref Issue
-#  - @ref Fine
-#  - @ref Notification
+#  @par Ключевые классы:
+#  - @ref Person, @ref Student, @ref Teacher, @ref Guest, @ref Employee
+#  - @ref Category, @ref EquipmentModel, @ref EquipmentUnit
+#  - @ref Request, @ref Issue, @ref Fine, @ref Notification
+#  - @ref RentalService, @ref RequestDesk, @ref IssueDesk
+#  - @ref PriceCalculator, @ref FineCalculator, @ref RentalRegistry
 #
-#  @par Содержит файлы:
-#  - @ref domain.py
-#  - @ref service.py
-#  - @ref main.py
+#  @par Пакеты и модули:
+#  - @ref domain — предметная область (enums, people, equipment, request,
+#    issue, fine, notification)
+#  - @ref pricing — скидки и расчёт стоимости
+#  - @ref fines — правила начисления штрафов
+#  - @ref requests — сценарии оформления и обработки заявок
+#  - @ref issues — сценарии выдачи и возврата
+#  - @ref registry — реестр объектов и идентификаторы
+#  - @ref repository — JSON-хранилище состояния
+#  - @ref serialization — сохранение и восстановление объектов
+#  - @ref reports — сводная отчётность
+#  - @ref service — фасад сервисного слоя
+#  - @ref web.app — веб-адаптер
+#  - @ref code_metrics — анализатор метрик кода
 #
-#  @page Database Работа с базой данных
-#  @brief Модуль подключения и запросов к PostgreSQL
+#  @page Storage Работа с хранилищем
+#  @brief JSON-хранилище состояния проекта
 #
-#  @page UI Пользовательский интерфейс
-#  @brief Веб-интерфейс на React
+#  Состояние реестра сохраняется в JSON-файл модулем @ref repository.
+#  Запись выполняется атомарно через временный файл и os.replace,
+#  ссылки между заявками, выдачами и штрафами восстанавливаются
+#  по идентификаторам.
+#
+#  @page WebUI Пользовательский интерфейс
+#  @brief Веб-адаптер на стандартной библиотеке Python
+#
+#  Модуль @ref web.app публикует сервис RentalService по HTTP:
+#  GET / — форма заявки и каталог, GET /api/models — каталог,
+#  POST /api/requests — создание заявки. Бизнес-логика не дублируется.

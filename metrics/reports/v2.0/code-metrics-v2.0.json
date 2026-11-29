@@ -1,0 +1,2621 @@
+{
+  "label": "v2.0",
+  "generated": "2026-11-29T20:44:31",
+  "root": "/Users/averake/Documents/Study/ВШЭ/ТРПО/project",
+  "config": {
+    "CA1501": 3.0,
+    "CA1502": 10.0,
+    "CA1505": 20.0,
+    "CA1506": 20.0
+  },
+  "summary": {
+    "modules": 34,
+    "sloc": 2488,
+    "executable": 1199,
+    "comments": 431,
+    "classes": 46,
+    "functions": 229,
+    "min_mi": 22.3,
+    "max_cc": 10,
+    "violations": 0
+  },
+  "modules": [
+    {
+      "name": "src.__init__",
+      "path": "src/__init__.py",
+      "sloc": 0,
+      "executable": 0,
+      "comments": 0,
+      "cc": 1,
+      "halstead": 0.0,
+      "mi": 100.0,
+      "zone": "зелёная",
+      "functions": [],
+      "classes": []
+    },
+    {
+      "name": "src.cli",
+      "path": "src/cli.py",
+      "sloc": 64,
+      "executable": 34,
+      "comments": 10,
+      "cc": 4,
+      "halstead": 1968.8,
+      "mi": 37.0,
+      "zone": "зелёная",
+      "functions": [
+        {
+          "name": "command_demo",
+          "line": 15,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 39.9,
+          "mi": 82.1
+        },
+        {
+          "name": "command_report",
+          "line": 20,
+          "sloc": 4,
+          "cc": 1,
+          "halstead": 144.4,
+          "mi": 71.6
+        },
+        {
+          "name": "command_catalog",
+          "line": 27,
+          "sloc": 8,
+          "cc": 3,
+          "halstead": 460.1,
+          "mi": 61.3
+        },
+        {
+          "name": "build_parser",
+          "line": 38,
+          "sloc": 17,
+          "cc": 1,
+          "halstead": 645.7,
+          "mi": 53.3
+        },
+        {
+          "name": "main",
+          "line": 58,
+          "sloc": 3,
+          "cc": 1,
+          "halstead": 108.0,
+          "mi": 75.2
+        }
+      ],
+      "classes": []
+    },
+    {
+      "name": "src.demo",
+      "path": "src/demo.py",
+      "sloc": 131,
+      "executable": 66,
+      "comments": 10,
+      "cc": 5,
+      "halstead": 5506.1,
+      "mi": 26.9,
+      "zone": "зелёная",
+      "functions": [
+        {
+          "name": "build_demo_service",
+          "line": 17,
+          "sloc": 48,
+          "cc": 1,
+          "halstead": 1534.2,
+          "mi": 40.9
+        },
+        {
+          "name": "run_demo",
+          "line": 68,
+          "sloc": 64,
+          "cc": 5,
+          "halstead": 3247.2,
+          "mi": 35.3
+        }
+      ],
+      "classes": []
+    },
+    {
+      "name": "src.description",
+      "path": "src/description.py",
+      "sloc": 45,
+      "executable": 0,
+      "comments": 45,
+      "cc": 1,
+      "halstead": 0.0,
+      "mi": 63.8,
+      "zone": "зелёная",
+      "functions": [],
+      "classes": []
+    },
+    {
+      "name": "src.domain.__init__",
+      "path": "src/domain/__init__.py",
+      "sloc": 36,
+      "executable": 9,
+      "comments": 8,
+      "cc": 1,
+      "halstead": 925.2,
+      "mi": 45.1,
+      "zone": "зелёная",
+      "functions": [],
+      "classes": []
+    },
+    {
+      "name": "src.domain.enums",
+      "path": "src/domain/enums.py",
+      "sloc": 56,
+      "executable": 27,
+      "comments": 11,
+      "cc": 1,
+      "halstead": 858.3,
+      "mi": 41.2,
+      "zone": "зелёная",
+      "functions": [
+        {
+          "name": "title",
+          "line": 19,
+          "sloc": 7,
+          "cc": 1,
+          "halstead": 174.2,
+          "mi": 65.7
+        }
+      ],
+      "classes": [
+        {
+          "name": "UserRole",
+          "line": 11,
+          "dit": 1,
+          "coupling": 5
+        },
+        {
+          "name": "RequestStatus",
+          "line": 29,
+          "dit": 1,
+          "coupling": 6
+        },
+        {
+          "name": "UnitStatus",
+          "line": 38,
+          "dit": 1,
+          "coupling": 5
+        },
+        {
+          "name": "ReturnCondition",
+          "line": 46,
+          "dit": 1,
+          "coupling": 4
+        },
+        {
+          "name": "FineReason",
+          "line": 53,
+          "dit": 1,
+          "coupling": 4
+        }
+      ]
+    },
+    {
+      "name": "src.domain.equipment",
+      "path": "src/domain/equipment.py",
+      "sloc": 133,
+      "executable": 73,
+      "comments": 28,
+      "cc": 10,
+      "halstead": 3618.1,
+      "mi": 27.4,
+      "zone": "зелёная",
+      "functions": [
+        {
+          "name": "__init__",
+          "line": 17,
+          "sloc": 8,
+          "cc": 4,
+          "halstead": 296.3,
+          "mi": 62.5
+        },
+        {
+          "name": "id",
+          "line": 27,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 41.5,
+          "mi": 82.0
+        },
+        {
+          "name": "name",
+          "line": 31,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 41.5,
+          "mi": 82.0
+        },
+        {
+          "name": "damage_coefficient",
+          "line": 35,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 41.5,
+          "mi": 82.0
+        },
+        {
+          "name": "get_name",
+          "line": 38,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 41.5,
+          "mi": 82.0
+        },
+        {
+          "name": "__init__",
+          "line": 44,
+          "sloc": 11,
+          "cc": 4,
+          "halstead": 388.4,
+          "mi": 58.6
+        },
+        {
+          "name": "id",
+          "line": 57,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 41.5,
+          "mi": 82.0
+        },
+        {
+          "name": "name",
+          "line": 61,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 41.5,
+          "mi": 82.0
+        },
+        {
+          "name": "category",
+          "line": 65,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 41.5,
+          "mi": 82.0
+        },
+        {
+          "name": "daily_rate",
+          "line": 69,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 41.5,
+          "mi": 82.0
+        },
+        {
+          "name": "get_daily_rate",
+          "line": 72,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 41.5,
+          "mi": 82.0
+        },
+        {
+          "name": "get_name",
+          "line": 75,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 41.5,
+          "mi": 82.0
+        },
+        {
+          "name": "__init__",
+          "line": 81,
+          "sloc": 8,
+          "cc": 3,
+          "halstead": 315.8,
+          "mi": 62.4
+        },
+        {
+          "name": "id",
+          "line": 91,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 41.5,
+          "mi": 82.0
+        },
+        {
+          "name": "inventory_number",
+          "line": 95,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 41.5,
+          "mi": 82.0
+        },
+        {
+          "name": "model",
+          "line": 99,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 41.5,
+          "mi": 82.0
+        },
+        {
+          "name": "status",
+          "line": 103,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 41.5,
+          "mi": 82.0
+        },
+        {
+          "name": "is_available",
+          "line": 106,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 60.9,
+          "mi": 80.8
+        },
+        {
+          "name": "get_inventory_number",
+          "line": 109,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 41.5,
+          "mi": 82.0
+        },
+        {
+          "name": "mark_issued",
+          "line": 113,
+          "sloc": 4,
+          "cc": 2,
+          "halstead": 140.6,
+          "mi": 71.6
+        },
+        {
+          "name": "apply_return",
+          "line": 120,
+          "sloc": 7,
+          "cc": 1,
+          "halstead": 239.7,
+          "mi": 64.8
+        },
+        {
+          "name": "set_status",
+          "line": 129,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 76.1,
+          "mi": 80.1
+        },
+        {
+          "name": "__repr__",
+          "line": 132,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 82.0,
+          "mi": 79.9
+        }
+      ],
+      "classes": [
+        {
+          "name": "Category",
+          "line": 12,
+          "dit": 1,
+          "coupling": 1
+        },
+        {
+          "name": "EquipmentModel",
+          "line": 43,
+          "dit": 1,
+          "coupling": 2
+        },
+        {
+          "name": "EquipmentUnit",
+          "line": 80,
+          "dit": 1,
+          "coupling": 4
+        }
+      ]
+    },
+    {
+      "name": "src.domain.errors",
+      "path": "src/domain/errors.py",
+      "sloc": 30,
+      "executable": 10,
+      "comments": 10,
+      "cc": 1,
+      "halstead": 133.3,
+      "mi": 52.8,
+      "zone": "зелёная",
+      "functions": [],
+      "classes": [
+        {
+          "name": "ValidationError",
+          "line": 9,
+          "dit": 1,
+          "coupling": 0
+        },
+        {
+          "name": "InvalidTransition",
+          "line": 14,
+          "dit": 1,
+          "coupling": 0
+        },
+        {
+          "name": "NotAvailableError",
+          "line": 19,
+          "dit": 1,
+          "coupling": 0
+        },
+        {
+          "name": "AccessDeniedError",
+          "line": 24,
+          "dit": 1,
+          "coupling": 0
+        },
+        {
+          "name": "NotFoundError",
+          "line": 29,
+          "dit": 1,
+          "coupling": 0
+        }
+      ]
+    },
+    {
+      "name": "src.domain.fine",
+      "path": "src/domain/fine.py",
+      "sloc": 55,
+      "executable": 30,
+      "comments": 12,
+      "cc": 2,
+      "halstead": 1265.9,
+      "mi": 40.0,
+      "zone": "зелёная",
+      "functions": [
+        {
+          "name": "__init__",
+          "line": 13,
+          "sloc": 10,
+          "cc": 2,
+          "halstead": 388.4,
+          "mi": 59.8
+        },
+        {
+          "name": "id",
+          "line": 25,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 41.5,
+          "mi": 82.0
+        },
+        {
+          "name": "reason",
+          "line": 29,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 41.5,
+          "mi": 82.0
+        },
+        {
+          "name": "amount",
+          "line": 33,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 41.5,
+          "mi": 82.0
+        },
+        {
+          "name": "user",
+          "line": 37,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 31.7,
+          "mi": 82.8
+        },
+        {
+          "name": "issue",
+          "line": 41,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 31.7,
+          "mi": 82.8
+        },
+        {
+          "name": "paid",
+          "line": 45,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 41.5,
+          "mi": 82.0
+        },
+        {
+          "name": "pay",
+          "line": 48,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 46.6,
+          "mi": 81.6
+        },
+        {
+          "name": "get_amount",
+          "line": 51,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 41.5,
+          "mi": 82.0
+        },
+        {
+          "name": "__repr__",
+          "line": 54,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 104.0,
+          "mi": 79.2
+        }
+      ],
+      "classes": [
+        {
+          "name": "Fine",
+          "line": 12,
+          "dit": 1,
+          "coupling": 2
+        }
+      ]
+    },
+    {
+      "name": "src.domain.issue",
+      "path": "src/domain/issue.py",
+      "sloc": 68,
+      "executable": 40,
+      "comments": 13,
+      "cc": 6,
+      "halstead": 1661.7,
+      "mi": 36.7,
+      "zone": "зелёная",
+      "functions": [
+        {
+          "name": "__init__",
+          "line": 18,
+          "sloc": 6,
+          "cc": 1,
+          "halstead": 181.5,
+          "mi": 67.1
+        },
+        {
+          "name": "id",
+          "line": 26,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 41.5,
+          "mi": 82.0
+        },
+        {
+          "name": "request",
+          "line": 30,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 31.7,
+          "mi": 82.8
+        },
+        {
+          "name": "issue_date",
+          "line": 34,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 41.5,
+          "mi": 82.0
+        },
+        {
+          "name": "return_date",
+          "line": 38,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 31.7,
+          "mi": 82.8
+        },
+        {
+          "name": "condition",
+          "line": 42,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 31.7,
+          "mi": 82.8
+        },
+        {
+          "name": "is_open",
+          "line": 46,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 51.8,
+          "mi": 81.3
+        },
+        {
+          "name": "close",
+          "line": 50,
+          "sloc": 8,
+          "cc": 3,
+          "halstead": 263.2,
+          "mi": 62.9
+        },
+        {
+          "name": "overdue_days",
+          "line": 60,
+          "sloc": 5,
+          "cc": 3,
+          "halstead": 225.6,
+          "mi": 67.9
+        },
+        {
+          "name": "__repr__",
+          "line": 66,
+          "sloc": 3,
+          "cc": 2,
+          "halstead": 112.4,
+          "mi": 75.0
+        }
+      ],
+      "classes": [
+        {
+          "name": "Issue",
+          "line": 17,
+          "dit": 1,
+          "coupling": 2
+        }
+      ]
+    },
+    {
+      "name": "src.domain.notification",
+      "path": "src/domain/notification.py",
+      "sloc": 67,
+      "executable": 37,
+      "comments": 12,
+      "cc": 5,
+      "halstead": 1758.5,
+      "mi": 36.8,
+      "zone": "зелёная",
+      "functions": [
+        {
+          "name": "__init__",
+          "line": 14,
+          "sloc": 7,
+          "cc": 4,
+          "halstead": 310.9,
+          "mi": 63.6
+        },
+        {
+          "name": "id",
+          "line": 23,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 41.5,
+          "mi": 82.0
+        },
+        {
+          "name": "message",
+          "line": 27,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 41.5,
+          "mi": 82.0
+        },
+        {
+          "name": "date",
+          "line": 31,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 31.7,
+          "mi": 82.8
+        },
+        {
+          "name": "recipient",
+          "line": 35,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 31.7,
+          "mi": 82.8
+        },
+        {
+          "name": "get_message",
+          "line": 38,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 41.5,
+          "mi": 82.0
+        },
+        {
+          "name": "__repr__",
+          "line": 41,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 84.0,
+          "mi": 79.8
+        },
+        {
+          "name": "__init__",
+          "line": 47,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 41.5,
+          "mi": 82.0
+        },
+        {
+          "name": "send",
+          "line": 51,
+          "sloc": 5,
+          "cc": 1,
+          "halstead": 221.7,
+          "mi": 68.2
+        },
+        {
+          "name": "all",
+          "line": 57,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 43.2,
+          "mi": 81.8
+        },
+        {
+          "name": "for_user",
+          "line": 60,
+          "sloc": 2,
+          "cc": 2,
+          "halstead": 102.0,
+          "mi": 79.1
+        },
+        {
+          "name": "clear",
+          "line": 63,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 49.8,
+          "mi": 81.4
+        },
+        {
+          "name": "__len__",
+          "line": 66,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 53.8,
+          "mi": 81.2
+        }
+      ],
+      "classes": [
+        {
+          "name": "Notification",
+          "line": 13,
+          "dit": 1,
+          "coupling": 1
+        },
+        {
+          "name": "NotificationJournal",
+          "line": 46,
+          "dit": 1,
+          "coupling": 1
+        }
+      ]
+    },
+    {
+      "name": "src.domain.people",
+      "path": "src/domain/people.py",
+      "sloc": 137,
+      "executable": 71,
+      "comments": 37,
+      "cc": 9,
+      "halstead": 3884.1,
+      "mi": 27.0,
+      "zone": "зелёная",
+      "functions": [
+        {
+          "name": "__init__",
+          "line": 22,
+          "sloc": 9,
+          "cc": 5,
+          "halstead": 349.8,
+          "mi": 60.7
+        },
+        {
+          "name": "id",
+          "line": 33,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 41.5,
+          "mi": 82.0
+        },
+        {
+          "name": "role",
+          "line": 37,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 24.0,
+          "mi": 83.6
+        },
+        {
+          "name": "get_fio",
+          "line": 41,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 41.5,
+          "mi": 82.0
+        },
+        {
+          "name": "get_email",
+          "line": 45,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 41.5,
+          "mi": 82.0
+        },
+        {
+          "name": "set_email",
+          "line": 51,
+          "sloc": 5,
+          "cc": 3,
+          "halstead": 133.8,
+          "mi": 69.5
+        },
+        {
+          "name": "phone",
+          "line": 58,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 41.5,
+          "mi": 82.0
+        },
+        {
+          "name": "__str__",
+          "line": 61,
+          "sloc": 3,
+          "cc": 2,
+          "halstead": 127.4,
+          "mi": 74.6
+        },
+        {
+          "name": "__repr__",
+          "line": 65,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 84.0,
+          "mi": 79.8
+        },
+        {
+          "name": "__init__",
+          "line": 71,
+          "sloc": 6,
+          "cc": 1,
+          "halstead": 280.9,
+          "mi": 65.7
+        },
+        {
+          "name": "role",
+          "line": 79,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 41.5,
+          "mi": 82.0
+        },
+        {
+          "name": "get_group",
+          "line": 82,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 41.5,
+          "mi": 82.0
+        },
+        {
+          "name": "faculty",
+          "line": 86,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 41.5,
+          "mi": 82.0
+        },
+        {
+          "name": "__init__",
+          "line": 92,
+          "sloc": 5,
+          "cc": 1,
+          "halstead": 233.4,
+          "mi": 68.0
+        },
+        {
+          "name": "role",
+          "line": 99,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 41.5,
+          "mi": 82.0
+        },
+        {
+          "name": "get_department",
+          "line": 102,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 41.5,
+          "mi": 82.0
+        },
+        {
+          "name": "__init__",
+          "line": 108,
+          "sloc": 3,
+          "cc": 1,
+          "halstead": 178.4,
+          "mi": 73.7
+        },
+        {
+          "name": "role",
+          "line": 113,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 24.0,
+          "mi": 83.6
+        },
+        {
+          "name": "__str__",
+          "line": 116,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 51.8,
+          "mi": 81.3
+        },
+        {
+          "name": "__init__",
+          "line": 124,
+          "sloc": 7,
+          "cc": 2,
+          "halstead": 387.6,
+          "mi": 63.2
+        },
+        {
+          "name": "role",
+          "line": 133,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 41.5,
+          "mi": 82.0
+        },
+        {
+          "name": "get_employee_id",
+          "line": 136,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 41.5,
+          "mi": 82.0
+        }
+      ],
+      "classes": [
+        {
+          "name": "Person",
+          "line": 16,
+          "dit": 1,
+          "coupling": 1
+        },
+        {
+          "name": "Student",
+          "line": 70,
+          "dit": 2,
+          "coupling": 2
+        },
+        {
+          "name": "Teacher",
+          "line": 91,
+          "dit": 2,
+          "coupling": 2
+        },
+        {
+          "name": "Guest",
+          "line": 107,
+          "dit": 2,
+          "coupling": 1
+        },
+        {
+          "name": "Employee",
+          "line": 123,
+          "dit": 2,
+          "coupling": 3
+        }
+      ]
+    },
+    {
+      "name": "src.domain.request",
+      "path": "src/domain/request.py",
+      "sloc": 151,
+      "executable": 77,
+      "comments": 29,
+      "cc": 14,
+      "halstead": 4601.9,
+      "mi": 24.9,
+      "zone": "зелёная",
+      "functions": [
+        {
+          "name": "parse_date",
+          "line": 20,
+          "sloc": 9,
+          "cc": 4,
+          "halstead": 253.8,
+          "mi": 61.8
+        },
+        {
+          "name": "validate_period",
+          "line": 139,
+          "sloc": 7,
+          "cc": 3,
+          "halstead": 239.7,
+          "mi": 64.5
+        },
+        {
+          "name": "reserving_requests",
+          "line": 149,
+          "sloc": 3,
+          "cc": 2,
+          "halstead": 211.5,
+          "mi": 73.0
+        },
+        {
+          "name": "__init__",
+          "line": 51,
+          "sloc": 20,
+          "cc": 6,
+          "halstead": 917.8,
+          "mi": 50.1
+        },
+        {
+          "name": "id",
+          "line": 73,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 41.5,
+          "mi": 82.0
+        },
+        {
+          "name": "user",
+          "line": 77,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 31.7,
+          "mi": 82.8
+        },
+        {
+          "name": "units",
+          "line": 81,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 53.8,
+          "mi": 81.2
+        },
+        {
+          "name": "start_date",
+          "line": 85,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 41.5,
+          "mi": 82.0
+        },
+        {
+          "name": "end_date",
+          "line": 89,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 41.5,
+          "mi": 82.0
+        },
+        {
+          "name": "status",
+          "line": 93,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 41.5,
+          "mi": 82.0
+        },
+        {
+          "name": "price",
+          "line": 97,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 31.7,
+          "mi": 82.8
+        },
+        {
+          "name": "reject_reason",
+          "line": 101,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 41.5,
+          "mi": 82.0
+        },
+        {
+          "name": "days",
+          "line": 105,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 74.0,
+          "mi": 80.2
+        },
+        {
+          "name": "transition",
+          "line": 110,
+          "sloc": 7,
+          "cc": 2,
+          "halstead": 232.2,
+          "mi": 64.7
+        },
+        {
+          "name": "approve",
+          "line": 118,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 57.4,
+          "mi": 81.0
+        },
+        {
+          "name": "reject",
+          "line": 121,
+          "sloc": 3,
+          "cc": 1,
+          "halstead": 112.6,
+          "mi": 75.1
+        },
+        {
+          "name": "overlaps",
+          "line": 128,
+          "sloc": 4,
+          "cc": 2,
+          "halstead": 152.9,
+          "mi": 71.3
+        },
+        {
+          "name": "__repr__",
+          "line": 134,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 82.0,
+          "mi": 79.9
+        }
+      ],
+      "classes": [
+        {
+          "name": "Request",
+          "line": 42,
+          "dit": 1,
+          "coupling": 5
+        }
+      ]
+    },
+    {
+      "name": "src.fines",
+      "path": "src/fines.py",
+      "sloc": 122,
+      "executable": 55,
+      "comments": 20,
+      "cc": 10,
+      "halstead": 3445.0,
+      "mi": 28.4,
+      "zone": "зелёная",
+      "functions": [
+        {
+          "name": "amount",
+          "line": 50,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 51.8,
+          "mi": 81.3
+        },
+        {
+          "name": "amount",
+          "line": 59,
+          "sloc": 4,
+          "cc": 2,
+          "halstead": 260.1,
+          "mi": 69.7
+        },
+        {
+          "name": "amount",
+          "line": 70,
+          "sloc": 7,
+          "cc": 3,
+          "halstead": 272.4,
+          "mi": 64.1
+        },
+        {
+          "name": "amount",
+          "line": 84,
+          "sloc": 7,
+          "cc": 3,
+          "halstead": 240.0,
+          "mi": 64.5
+        },
+        {
+          "name": "__init__",
+          "line": 95,
+          "sloc": 4,
+          "cc": 2,
+          "halstead": 239.7,
+          "mi": 69.9
+        },
+        {
+          "name": "rules",
+          "line": 101,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 70.3,
+          "mi": 80.4
+        },
+        {
+          "name": "calculate",
+          "line": 106,
+          "sloc": 13,
+          "cc": 3,
+          "halstead": 385.0,
+          "mi": 57.2
+        },
+        {
+          "name": "total",
+          "line": 121,
+          "sloc": 2,
+          "cc": 2,
+          "halstead": 144.9,
+          "mi": 78.0
+        }
+      ],
+      "classes": [
+        {
+          "name": "FineContext",
+          "line": 38,
+          "dit": 1,
+          "coupling": 1
+        },
+        {
+          "name": "FineRule",
+          "line": 46,
+          "dit": 1,
+          "coupling": 2
+        },
+        {
+          "name": "OverdueRule",
+          "line": 55,
+          "dit": 2,
+          "coupling": 4
+        },
+        {
+          "name": "DamageRule",
+          "line": 66,
+          "dit": 2,
+          "coupling": 4
+        },
+        {
+          "name": "LossRule",
+          "line": 80,
+          "dit": 2,
+          "coupling": 5
+        },
+        {
+          "name": "FineCalculator",
+          "line": 94,
+          "dit": 1,
+          "coupling": 6
+        }
+      ]
+    },
+    {
+      "name": "src.issues",
+      "path": "src/issues.py",
+      "sloc": 89,
+      "executable": 47,
+      "comments": 9,
+      "cc": 12,
+      "halstead": 3049.2,
+      "mi": 31.5,
+      "zone": "зелёная",
+      "functions": [
+        {
+          "name": "__init__",
+          "line": 21,
+          "sloc": 5,
+          "cc": 1,
+          "halstead": 126.7,
+          "mi": 69.9
+        },
+        {
+          "name": "issue",
+          "line": 28,
+          "sloc": 26,
+          "cc": 7,
+          "halstead": 936.6,
+          "mi": 47.4
+        },
+        {
+          "name": "return_equipment",
+          "line": 57,
+          "sloc": 33,
+          "cc": 6,
+          "halstead": 1312.9,
+          "mi": 44.2
+        }
+      ],
+      "classes": [
+        {
+          "name": "IssueDesk",
+          "line": 20,
+          "dit": 1,
+          "coupling": 10
+        }
+      ]
+    },
+    {
+      "name": "src.main",
+      "path": "src/main.py",
+      "sloc": 18,
+      "executable": 5,
+      "comments": 8,
+      "cc": 3,
+      "halstead": 208.9,
+      "mi": 56.0,
+      "zone": "зелёная",
+      "functions": [
+        {
+          "name": "main",
+          "line": 13,
+          "sloc": 2,
+          "cc": 2,
+          "halstead": 102.0,
+          "mi": 79.1
+        }
+      ],
+      "classes": []
+    },
+    {
+      "name": "src.pricing",
+      "path": "src/pricing.py",
+      "sloc": 140,
+      "executable": 69,
+      "comments": 30,
+      "cc": 12,
+      "halstead": 3936.9,
+      "mi": 26.4,
+      "zone": "зелёная",
+      "functions": [
+        {
+          "name": "discount",
+          "line": 54,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 51.8,
+          "mi": 81.3
+        },
+        {
+          "name": "describe",
+          "line": 57,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 110.4,
+          "mi": 79.0
+        },
+        {
+          "name": "discount",
+          "line": 65,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 129.7,
+          "mi": 78.5
+        },
+        {
+          "name": "discount",
+          "line": 73,
+          "sloc": 5,
+          "cc": 3,
+          "halstead": 133.8,
+          "mi": 69.5
+        },
+        {
+          "name": "discount",
+          "line": 84,
+          "sloc": 3,
+          "cc": 2,
+          "halstead": 135.7,
+          "mi": 74.4
+        },
+        {
+          "name": "__init__",
+          "line": 91,
+          "sloc": 4,
+          "cc": 2,
+          "halstead": 239.7,
+          "mi": 69.9
+        },
+        {
+          "name": "rules",
+          "line": 97,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 70.3,
+          "mi": 80.4
+        },
+        {
+          "name": "subtotal",
+          "line": 101,
+          "sloc": 4,
+          "cc": 3,
+          "halstead": 225.7,
+          "mi": 70.0
+        },
+        {
+          "name": "calculate",
+          "line": 111,
+          "sloc": 23,
+          "cc": 5,
+          "halstead": 856.5,
+          "mi": 49.1
+        },
+        {
+          "name": "describe",
+          "line": 137,
+          "sloc": 4,
+          "cc": 2,
+          "halstead": 110.4,
+          "mi": 72.3
+        }
+      ],
+      "classes": [
+        {
+          "name": "PriceContext",
+          "line": 35,
+          "dit": 1,
+          "coupling": 0
+        },
+        {
+          "name": "PriceBreakdown",
+          "line": 43,
+          "dit": 1,
+          "coupling": 0
+        },
+        {
+          "name": "DiscountRule",
+          "line": 51,
+          "dit": 1,
+          "coupling": 1
+        },
+        {
+          "name": "RoleDiscount",
+          "line": 62,
+          "dit": 2,
+          "coupling": 3
+        },
+        {
+          "name": "LongRentalDiscount",
+          "line": 70,
+          "dit": 2,
+          "coupling": 3
+        },
+        {
+          "name": "VolumeDiscount",
+          "line": 81,
+          "dit": 2,
+          "coupling": 3
+        },
+        {
+          "name": "PriceCalculator",
+          "line": 90,
+          "dit": 1,
+          "coupling": 7
+        }
+      ]
+    },
+    {
+      "name": "src.registry",
+      "path": "src/registry.py",
+      "sloc": 167,
+      "executable": 110,
+      "comments": 13,
+      "cc": 15,
+      "halstead": 7653.6,
+      "mi": 22.3,
+      "zone": "зелёная",
+      "functions": [
+        {
+          "name": "__init__",
+          "line": 22,
+          "sloc": 12,
+          "cc": 1,
+          "halstead": 630.3,
+          "mi": 56.7
+        },
+        {
+          "name": "next_id",
+          "line": 37,
+          "sloc": 6,
+          "cc": 2,
+          "halstead": 223.5,
+          "mi": 66.3
+        },
+        {
+          "name": "counters",
+          "line": 45,
+          "sloc": 3,
+          "cc": 1,
+          "halstead": 74.0,
+          "mi": 76.4
+        },
+        {
+          "name": "restore_counters",
+          "line": 49,
+          "sloc": 5,
+          "cc": 3,
+          "halstead": 213.6,
+          "mi": 68.0
+        },
+        {
+          "name": "add_person",
+          "line": 56,
+          "sloc": 4,
+          "cc": 1,
+          "halstead": 123.2,
+          "mi": 72.1
+        },
+        {
+          "name": "add_model",
+          "line": 61,
+          "sloc": 4,
+          "cc": 1,
+          "halstead": 123.2,
+          "mi": 72.1
+        },
+        {
+          "name": "add_unit",
+          "line": 66,
+          "sloc": 4,
+          "cc": 1,
+          "halstead": 123.2,
+          "mi": 72.1
+        },
+        {
+          "name": "add_request",
+          "line": 71,
+          "sloc": 4,
+          "cc": 1,
+          "halstead": 123.2,
+          "mi": 72.1
+        },
+        {
+          "name": "add_issue",
+          "line": 76,
+          "sloc": 4,
+          "cc": 1,
+          "halstead": 123.2,
+          "mi": 72.1
+        },
+        {
+          "name": "add_fine",
+          "line": 81,
+          "sloc": 4,
+          "cc": 1,
+          "halstead": 123.2,
+          "mi": 72.1
+        },
+        {
+          "name": "people",
+          "line": 87,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 88.0,
+          "mi": 79.7
+        },
+        {
+          "name": "models",
+          "line": 90,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 88.0,
+          "mi": 79.7
+        },
+        {
+          "name": "units",
+          "line": 93,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 88.0,
+          "mi": 79.7
+        },
+        {
+          "name": "requests",
+          "line": 96,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 88.0,
+          "mi": 79.7
+        },
+        {
+          "name": "issues",
+          "line": 99,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 88.0,
+          "mi": 79.7
+        },
+        {
+          "name": "fines",
+          "line": 102,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 88.0,
+          "mi": 79.7
+        },
+        {
+          "name": "get_person",
+          "line": 105,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 100.0,
+          "mi": 79.3
+        },
+        {
+          "name": "get_model",
+          "line": 108,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 100.0,
+          "mi": 79.3
+        },
+        {
+          "name": "get_unit",
+          "line": 111,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 100.0,
+          "mi": 79.3
+        },
+        {
+          "name": "get_request",
+          "line": 114,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 100.0,
+          "mi": 79.3
+        },
+        {
+          "name": "get_issue",
+          "line": 117,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 100.0,
+          "mi": 79.3
+        },
+        {
+          "name": "find_unit_by_inventory",
+          "line": 120,
+          "sloc": 5,
+          "cc": 3,
+          "halstead": 178.8,
+          "mi": 68.6
+        },
+        {
+          "name": "units_of_model",
+          "line": 126,
+          "sloc": 3,
+          "cc": 2,
+          "halstead": 171.8,
+          "mi": 73.7
+        },
+        {
+          "name": "available_units",
+          "line": 130,
+          "sloc": 3,
+          "cc": 2,
+          "halstead": 151.6,
+          "mi": 74.1
+        },
+        {
+          "name": "categories",
+          "line": 134,
+          "sloc": 5,
+          "cc": 2,
+          "halstead": 218.3,
+          "mi": 68.1
+        },
+        {
+          "name": "active_issues",
+          "line": 140,
+          "sloc": 2,
+          "cc": 2,
+          "halstead": 125.3,
+          "mi": 78.5
+        },
+        {
+          "name": "overdue_issues",
+          "line": 143,
+          "sloc": 7,
+          "cc": 4,
+          "halstead": 346.4,
+          "mi": 63.2
+        },
+        {
+          "name": "clear",
+          "line": 151,
+          "sloc": 10,
+          "cc": 2,
+          "halstead": 325.1,
+          "mi": 60.3
+        },
+        {
+          "name": "_get",
+          "line": 163,
+          "sloc": 5,
+          "cc": 2,
+          "halstead": 151.6,
+          "mi": 69.2
+        }
+      ],
+      "classes": [
+        {
+          "name": "RentalRegistry",
+          "line": 21,
+          "dit": 1,
+          "coupling": 9
+        }
+      ]
+    },
+    {
+      "name": "src.reports",
+      "path": "src/reports.py",
+      "sloc": 74,
+      "executable": 23,
+      "comments": 9,
+      "cc": 13,
+      "halstead": 2928.7,
+      "mi": 33.2,
+      "zone": "зелёная",
+      "functions": [
+        {
+          "name": "__init__",
+          "line": 16,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 53.8,
+          "mi": 81.2
+        },
+        {
+          "name": "statistics",
+          "line": 21,
+          "sloc": 30,
+          "cc": 10,
+          "halstead": 1528.7,
+          "mi": 44.1
+        },
+        {
+          "name": "to_text",
+          "line": 53,
+          "sloc": 22,
+          "cc": 4,
+          "halstead": 818.9,
+          "mi": 49.8
+        }
+      ],
+      "classes": [
+        {
+          "name": "RentalReport",
+          "line": 15,
+          "dit": 1,
+          "coupling": 3
+        }
+      ]
+    },
+    {
+      "name": "src.repository",
+      "path": "src/repository.py",
+      "sloc": 53,
+      "executable": 31,
+      "comments": 7,
+      "cc": 2,
+      "halstead": 1734.8,
+      "mi": 39.4,
+      "zone": "зелёная",
+      "functions": [
+        {
+          "name": "save",
+          "line": 22,
+          "sloc": 1,
+          "cc": 1,
+          "halstead": 64.7,
+          "mi": 87.2
+        },
+        {
+          "name": "load",
+          "line": 23,
+          "sloc": 1,
+          "cc": 1,
+          "halstead": 53.3,
+          "mi": 87.8
+        },
+        {
+          "name": "__init__",
+          "line": 28,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 57.4,
+          "mi": 81.0
+        },
+        {
+          "name": "path",
+          "line": 32,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 41.5,
+          "mi": 82.0
+        },
+        {
+          "name": "save",
+          "line": 35,
+          "sloc": 14,
+          "cc": 2,
+          "halstead": 742.4,
+          "mi": 54.6
+        },
+        {
+          "name": "load",
+          "line": 50,
+          "sloc": 4,
+          "cc": 1,
+          "halstead": 188.0,
+          "mi": 70.8
+        }
+      ],
+      "classes": [
+        {
+          "name": "RentalRepository",
+          "line": 21,
+          "dit": 1,
+          "coupling": 2
+        },
+        {
+          "name": "JsonRentalRepository",
+          "line": 27,
+          "dit": 1,
+          "coupling": 2
+        }
+      ]
+    },
+    {
+      "name": "src.requests",
+      "path": "src/requests.py",
+      "sloc": 85,
+      "executable": 42,
+      "comments": 14,
+      "cc": 10,
+      "halstead": 2575.5,
+      "mi": 32.7,
+      "zone": "зелёная",
+      "functions": [
+        {
+          "name": "__init__",
+          "line": 18,
+          "sloc": 5,
+          "cc": 1,
+          "halstead": 126.7,
+          "mi": 69.9
+        },
+        {
+          "name": "create",
+          "line": 30,
+          "sloc": 21,
+          "cc": 3,
+          "halstead": 705.4,
+          "mi": 50.8
+        },
+        {
+          "name": "approve",
+          "line": 53,
+          "sloc": 7,
+          "cc": 1,
+          "halstead": 199.0,
+          "mi": 65.3
+        },
+        {
+          "name": "reject",
+          "line": 62,
+          "sloc": 8,
+          "cc": 2,
+          "halstead": 285.3,
+          "mi": 62.8
+        },
+        {
+          "name": "_ensure_available",
+          "line": 71,
+          "sloc": 15,
+          "cc": 7,
+          "halstead": 526.2,
+          "mi": 54.3
+        }
+      ],
+      "classes": [
+        {
+          "name": "RequestDesk",
+          "line": 17,
+          "dit": 1,
+          "coupling": 7
+        }
+      ]
+    },
+    {
+      "name": "src.security",
+      "path": "src/security.py",
+      "sloc": 17,
+      "executable": 7,
+      "comments": 6,
+      "cc": 3,
+      "halstead": 272.0,
+      "mi": 55.7,
+      "zone": "зелёная",
+      "functions": [
+        {
+          "name": "require_staff",
+          "line": 14,
+          "sloc": 4,
+          "cc": 3,
+          "halstead": 136.2,
+          "mi": 71.5
+        }
+      ],
+      "classes": []
+    },
+    {
+      "name": "src.serialization.__init__",
+      "path": "src/serialization/__init__.py",
+      "sloc": 9,
+      "executable": 2,
+      "comments": 5,
+      "cc": 1,
+      "halstead": 70.3,
+      "mi": 66.1,
+      "zone": "зелёная",
+      "functions": [],
+      "classes": []
+    },
+    {
+      "name": "src.serialization.equipment",
+      "path": "src/serialization/equipment.py",
+      "sloc": 52,
+      "executable": 13,
+      "comments": 5,
+      "cc": 1,
+      "halstead": 1305.3,
+      "mi": 40.6,
+      "zone": "зелёная",
+      "functions": [
+        {
+          "name": "category_to_dict",
+          "line": 10,
+          "sloc": 6,
+          "cc": 1,
+          "halstead": 134.0,
+          "mi": 68.0
+        },
+        {
+          "name": "category_from_dict",
+          "line": 18,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 112.0,
+          "mi": 79.0
+        },
+        {
+          "name": "model_to_dict",
+          "line": 22,
+          "sloc": 8,
+          "cc": 1,
+          "halstead": 206.3,
+          "mi": 64.0
+        },
+        {
+          "name": "model_from_dict",
+          "line": 32,
+          "sloc": 5,
+          "cc": 1,
+          "halstead": 169.9,
+          "mi": 69.0
+        },
+        {
+          "name": "unit_to_dict",
+          "line": 39,
+          "sloc": 7,
+          "cc": 1,
+          "halstead": 185.5,
+          "mi": 65.5
+        },
+        {
+          "name": "unit_from_dict",
+          "line": 48,
+          "sloc": 5,
+          "cc": 1,
+          "halstead": 161.4,
+          "mi": 69.2
+        }
+      ],
+      "classes": []
+    },
+    {
+      "name": "src.serialization.issues",
+      "path": "src/serialization/issues.py",
+      "sloc": 67,
+      "executable": 21,
+      "comments": 8,
+      "cc": 8,
+      "halstead": 2433.3,
+      "mi": 35.4,
+      "zone": "зелёная",
+      "functions": [
+        {
+          "name": "issue_to_dict",
+          "line": 10,
+          "sloc": 8,
+          "cc": 3,
+          "halstead": 325.5,
+          "mi": 62.3
+        },
+        {
+          "name": "issue_from_dict",
+          "line": 23,
+          "sloc": 6,
+          "cc": 2,
+          "halstead": 313.8,
+          "mi": 65.3
+        },
+        {
+          "name": "fine_to_dict",
+          "line": 31,
+          "sloc": 9,
+          "cc": 3,
+          "halstead": 328.8,
+          "mi": 61.2
+        },
+        {
+          "name": "fine_from_dict",
+          "line": 42,
+          "sloc": 9,
+          "cc": 2,
+          "halstead": 384.6,
+          "mi": 60.8
+        },
+        {
+          "name": "notification_to_dict",
+          "line": 53,
+          "sloc": 7,
+          "cc": 2,
+          "halstead": 230.3,
+          "mi": 64.8
+        },
+        {
+          "name": "notification_from_dict",
+          "line": 62,
+          "sloc": 6,
+          "cc": 1,
+          "halstead": 250.8,
+          "mi": 66.1
+        }
+      ],
+      "classes": []
+    },
+    {
+      "name": "src.serialization.people",
+      "path": "src/serialization/people.py",
+      "sloc": 51,
+      "executable": 23,
+      "comments": 7,
+      "cc": 9,
+      "halstead": 1857.1,
+      "mi": 38.7,
+      "zone": "зелёная",
+      "functions": [
+        {
+          "name": "person_to_dict",
+          "line": 12,
+          "sloc": 23,
+          "cc": 5,
+          "halstead": 830.5,
+          "mi": 49.2
+        },
+        {
+          "name": "person_from_dict",
+          "line": 38,
+          "sloc": 14,
+          "cc": 5,
+          "halstead": 733.2,
+          "mi": 54.3
+        }
+      ],
+      "classes": []
+    },
+    {
+      "name": "src.serialization.requests",
+      "path": "src/serialization/requests.py",
+      "sloc": 55,
+      "executable": 17,
+      "comments": 5,
+      "cc": 5,
+      "halstead": 1632.0,
+      "mi": 38.9,
+      "zone": "зелёная",
+      "functions": [
+        {
+          "name": "price_to_dict",
+          "line": 10,
+          "sloc": 9,
+          "cc": 2,
+          "halstead": 220.9,
+          "mi": 62.5
+        },
+        {
+          "name": "price_from_dict",
+          "line": 21,
+          "sloc": 10,
+          "cc": 2,
+          "halstead": 286.6,
+          "mi": 60.7
+        },
+        {
+          "name": "request_to_dict",
+          "line": 33,
+          "sloc": 11,
+          "cc": 2,
+          "halstead": 440.8,
+          "mi": 58.5
+        },
+        {
+          "name": "request_from_dict",
+          "line": 46,
+          "sloc": 10,
+          "cc": 2,
+          "halstead": 359.5,
+          "mi": 60.0
+        }
+      ],
+      "classes": []
+    },
+    {
+      "name": "src.serialization.state",
+      "path": "src/serialization/state.py",
+      "sloc": 86,
+      "executable": 43,
+      "comments": 7,
+      "cc": 19,
+      "halstead": 3804.6,
+      "mi": 30.2,
+      "zone": "зелёная",
+      "functions": [
+        {
+          "name": "dump_state",
+          "line": 24,
+          "sloc": 14,
+          "cc": 10,
+          "halstead": 1058.9,
+          "mi": 52.5
+        },
+        {
+          "name": "load_state",
+          "line": 41,
+          "sloc": 46,
+          "cc": 10,
+          "halstead": 2062.5,
+          "mi": 39.2
+        }
+      ],
+      "classes": []
+    },
+    {
+      "name": "src.service",
+      "path": "src/service.py",
+      "sloc": 146,
+      "executable": 70,
+      "comments": 14,
+      "cc": 10,
+      "halstead": 5579.6,
+      "mi": 25.2,
+      "zone": "зелёная",
+      "functions": [
+        {
+          "name": "__init__",
+          "line": 25,
+          "sloc": 13,
+          "cc": 5,
+          "halstead": 500.4,
+          "mi": 56.1
+        },
+        {
+          "name": "registry",
+          "line": 40,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 41.5,
+          "mi": 82.0
+        },
+        {
+          "name": "journal",
+          "line": 44,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 41.5,
+          "mi": 82.0
+        },
+        {
+          "name": "pricing",
+          "line": 48,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 41.5,
+          "mi": 82.0
+        },
+        {
+          "name": "repository",
+          "line": 52,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 31.7,
+          "mi": 82.8
+        },
+        {
+          "name": "repository",
+          "line": 56,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 55.5,
+          "mi": 81.1
+        },
+        {
+          "name": "create_request",
+          "line": 60,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 113.3,
+          "mi": 78.9
+        },
+        {
+          "name": "approve_request",
+          "line": 63,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 77.7,
+          "mi": 80.1
+        },
+        {
+          "name": "reject_request",
+          "line": 66,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 118.5,
+          "mi": 78.8
+        },
+        {
+          "name": "issue_equipment",
+          "line": 70,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 108.0,
+          "mi": 79.1
+        },
+        {
+          "name": "return_equipment",
+          "line": 73,
+          "sloc": 4,
+          "cc": 1,
+          "halstead": 110.4,
+          "mi": 72.4
+        },
+        {
+          "name": "report",
+          "line": 79,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 51.9,
+          "mi": 81.3
+        },
+        {
+          "name": "add_student",
+          "line": 83,
+          "sloc": 6,
+          "cc": 1,
+          "halstead": 236.3,
+          "mi": 66.3
+        },
+        {
+          "name": "add_teacher",
+          "line": 90,
+          "sloc": 6,
+          "cc": 1,
+          "halstead": 215.2,
+          "mi": 66.6
+        },
+        {
+          "name": "add_employee",
+          "line": 97,
+          "sloc": 7,
+          "cc": 1,
+          "halstead": 239.7,
+          "mi": 64.8
+        },
+        {
+          "name": "add_category",
+          "line": 105,
+          "sloc": 4,
+          "cc": 2,
+          "halstead": 238.0,
+          "mi": 70.0
+        },
+        {
+          "name": "add_model",
+          "line": 110,
+          "sloc": 6,
+          "cc": 1,
+          "halstead": 191.2,
+          "mi": 66.9
+        },
+        {
+          "name": "add_unit",
+          "line": 117,
+          "sloc": 5,
+          "cc": 1,
+          "halstead": 147.1,
+          "mi": 69.4
+        },
+        {
+          "name": "save",
+          "line": 124,
+          "sloc": 6,
+          "cc": 3,
+          "halstead": 152.9,
+          "mi": 67.3
+        },
+        {
+          "name": "load",
+          "line": 131,
+          "sloc": 13,
+          "cc": 3,
+          "halstead": 362.2,
+          "mi": 57.4
+        },
+        {
+          "name": "status_of",
+          "line": 145,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 51.8,
+          "mi": 81.3
+        }
+      ],
+      "classes": [
+        {
+          "name": "RentalService",
+          "line": 24,
+          "dit": 1,
+          "coupling": 16
+        }
+      ]
+    },
+    {
+      "name": "web.__init__",
+      "path": "web/__init__.py",
+      "sloc": 5,
+      "executable": 0,
+      "comments": 5,
+      "cc": 1,
+      "halstead": 0.0,
+      "mi": 84.6,
+      "zone": "зелёная",
+      "functions": [],
+      "classes": []
+    },
+    {
+      "name": "web.app",
+      "path": "web/app.py",
+      "sloc": 19,
+      "executable": 6,
+      "comments": 7,
+      "cc": 2,
+      "halstead": 220.8,
+      "mi": 55.4,
+      "zone": "зелёная",
+      "functions": [],
+      "classes": []
+    },
+    {
+      "name": "web.application",
+      "path": "web/application.py",
+      "sloc": 153,
+      "executable": 75,
+      "comments": 13,
+      "cc": 19,
+      "halstead": 7409.1,
+      "mi": 22.7,
+      "zone": "зелёная",
+      "functions": [
+        {
+          "name": "__init__",
+          "line": 23,
+          "sloc": 4,
+          "cc": 1,
+          "halstead": 141.8,
+          "mi": 71.7
+        },
+        {
+          "name": "service",
+          "line": 29,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 41.5,
+          "mi": 82.0
+        },
+        {
+          "name": "_seed",
+          "line": 32,
+          "sloc": 20,
+          "cc": 3,
+          "halstead": 838.3,
+          "mi": 50.7
+        },
+        {
+          "name": "catalog",
+          "line": 54,
+          "sloc": 14,
+          "cc": 3,
+          "halstead": 535.0,
+          "mi": 55.5
+        },
+        {
+          "name": "create_request",
+          "line": 71,
+          "sloc": 23,
+          "cc": 1,
+          "halstead": 991.6,
+          "mi": 49.2
+        },
+        {
+          "name": "_validate",
+          "line": 95,
+          "sloc": 16,
+          "cc": 6,
+          "halstead": 957.7,
+          "mi": 52.1
+        },
+        {
+          "name": "_parse_numbers",
+          "line": 113,
+          "sloc": 12,
+          "cc": 4,
+          "halstead": 436.0,
+          "mi": 57.4
+        },
+        {
+          "name": "_find_free_unit",
+          "line": 126,
+          "sloc": 8,
+          "cc": 3,
+          "halstead": 327.0,
+          "mi": 62.3
+        },
+        {
+          "name": "_is_busy",
+          "line": 135,
+          "sloc": 5,
+          "cc": 3,
+          "halstead": 218.3,
+          "mi": 68.0
+        },
+        {
+          "name": "_make_user",
+          "line": 141,
+          "sloc": 13,
+          "cc": 3,
+          "halstead": 574.8,
+          "mi": 56.0
+        }
+      ],
+      "classes": [
+        {
+          "name": "RentalWebApp",
+          "line": 22,
+          "dit": 1,
+          "coupling": 7
+        }
+      ]
+    },
+    {
+      "name": "web.handlers",
+      "path": "web/handlers.py",
+      "sloc": 66,
+      "executable": 43,
+      "comments": 6,
+      "cc": 11,
+      "halstead": 3066.8,
+      "mi": 34.4,
+      "zone": "зелёная",
+      "functions": [
+        {
+          "name": "do_GET",
+          "line": 20,
+          "sloc": 10,
+          "cc": 4,
+          "halstead": 510.5,
+          "mi": 58.7
+        },
+        {
+          "name": "do_POST",
+          "line": 31,
+          "sloc": 15,
+          "cc": 6,
+          "halstead": 671.2,
+          "mi": 53.7
+        },
+        {
+          "name": "_read_json",
+          "line": 47,
+          "sloc": 5,
+          "cc": 3,
+          "halstead": 240.4,
+          "mi": 67.7
+        },
+        {
+          "name": "_send_json",
+          "line": 53,
+          "sloc": 3,
+          "cc": 1,
+          "halstead": 197.2,
+          "mi": 73.4
+        },
+        {
+          "name": "_send_bytes",
+          "line": 57,
+          "sloc": 7,
+          "cc": 1,
+          "halstead": 296.1,
+          "mi": 64.1
+        },
+        {
+          "name": "log_message",
+          "line": 65,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 104.0,
+          "mi": 79.2
+        }
+      ],
+      "classes": [
+        {
+          "name": "RentalRequestHandler",
+          "line": 17,
+          "dit": 1,
+          "coupling": 5
+        }
+      ]
+    },
+    {
+      "name": "web.server",
+      "path": "web/server.py",
+      "sloc": 41,
+      "executable": 23,
+      "comments": 8,
+      "cc": 2,
+      "halstead": 986.5,
+      "mi": 43.6,
+      "zone": "зелёная",
+      "functions": [
+        {
+          "name": "make_server",
+          "line": 21,
+          "sloc": 4,
+          "cc": 1,
+          "halstead": 164.2,
+          "mi": 71.2
+        },
+        {
+          "name": "main",
+          "line": 28,
+          "sloc": 14,
+          "cc": 2,
+          "halstead": 537.2,
+          "mi": 55.6
+        }
+      ],
+      "classes": [
+        {
+          "name": "RentalHTTPServer",
+          "line": 15,
+          "dit": 1,
+          "coupling": 1
+        }
+      ]
+    }
+  ],
+  "violations": []
+}

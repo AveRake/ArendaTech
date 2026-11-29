@@ -1,0 +1,32 @@
+@startuml
+' Жизненный цикл заявки: демонстрационный сценарий
+actor Студент
+participant "RequestDesk" as RD
+participant "PriceCalculator" as PC
+participant "RentalRegistry" as REG
+actor Администратор
+participant "IssueDesk" as ID
+participant "FineCalculator" as FC
+actor Техник
+
+Студент -> RD : create(unit, 10 суток)
+RD -> REG : проверка доступности
+RD -> PC : calculate(unit, user, 10)
+PC --> RD : 4275 ₽ (скидки 10% + 5%)
+RD -> REG : add_request(PENDING)
+RD --> Студент : заявка №1
+
+Администратор -> RD : approve(request)
+RD -> REG : статус APPROVED
+RD --> Студент : уведомление
+
+Техник -> ID : issue(request, date)
+ID -> REG : статус ISSUED, unit ISSUED
+ID --> Студент : уведомление
+
+Техник -> ID : return(issue, +2 сут., DAMAGED)
+ID -> FC : рассчитать штрафы
+FC --> ID : просрочка 100 ₽, повреждение 250 ₽
+ID -> REG : CLOSED, unit IN_REPAIR, fines
+ID --> Студент : уведомление и штрафы
+@enduml

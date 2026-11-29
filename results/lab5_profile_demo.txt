@@ -1,0 +1,20 @@
+         5554 function calls (4861 primitive calls) in 0.002 seconds
+
+   Ordered by: cumulative time
+   List reduced from 352 to 12 due to restriction <12>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.002    0.002 /Users/averake/Documents/Study/ВШЭ/ТРПО/project/src/demo.py:68(run_demo)
+        1    0.000    0.000    0.001    0.001 /Users/averake/Documents/Study/ВШЭ/ТРПО/project/src/service.py:124(save)
+        1    0.000    0.000    0.001    0.001 /Users/averake/Documents/Study/ВШЭ/ТРПО/project/src/repository.py:35(save)
+        1    0.000    0.000    0.001    0.001 /Users/averake/Documents/Study/ВШЭ/ТРПО/project/src/reports.py:53(to_text)
+        1    0.000    0.000    0.001    0.001 /Users/averake/Documents/Study/ВШЭ/ТРПО/project/src/reports.py:21(statistics)
+        1    0.000    0.000    0.000    0.000 /opt/anaconda3/lib/python3.13/collections/__init__.py:622(most_common)
+      2/1    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:1349(_find_and_load)
+      2/1    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:1304(_find_and_load_unlocked)
+        1    0.000    0.000    0.000    0.000 /opt/anaconda3/lib/python3.13/json/__init__.py:120(dump)
+      2/1    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:911(_load_unlocked)
+        1    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:1020(exec_module)
+      663    0.000    0.000    0.000    0.000 /opt/anaconda3/lib/python3.13/json/encoder.py:415(_iterencode)
+
+
