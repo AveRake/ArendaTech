@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='utf-8'?>
 <CodeMetricsReport>
   <Label>v2.0</Label>
-  <Generated>2026-11-29T22:39:46</Generated>
+  <Generated>2026-11-30T19:39:51</Generated>
   <Targets>
-    <Target Name="/private/tmp/arenda-merge">
+    <Target Name="/Users/averake/Documents/Study/ВШЭ/ТРПО/project">
       <Modules>
         <Module Name="src.__init__">
           <Sloc>0</Sloc>
@@ -297,22 +297,30 @@
           <Mi>55.4</Mi>
         </Module>
         <Module Name="web.application">
-          <Sloc>153</Sloc>
-          <Executable>75</Executable>
-          <Comments>13</Comments>
-          <Cc>19</Cc>
-          <Halstead>7409.1</Halstead>
-          <Mi>22.7</Mi>
+          <Sloc>182</Sloc>
+          <Executable>84</Executable>
+          <Comments>19</Comments>
+          <Cc>18</Cc>
+          <Halstead>8362.8</Halstead>
+          <Mi>20.8</Mi>
           <Type Name="RentalWebApp" />
         </Module>
         <Module Name="web.handlers">
-          <Sloc>66</Sloc>
-          <Executable>43</Executable>
+          <Sloc>88</Sloc>
+          <Executable>57</Executable>
           <Comments>6</Comments>
-          <Cc>11</Cc>
-          <Halstead>3066.8</Halstead>
-          <Mi>34.4</Mi>
+          <Cc>16</Cc>
+          <Halstead>4323.9</Halstead>
+          <Mi>30.0</Mi>
           <Type Name="RentalRequestHandler" />
+        </Module>
+        <Module Name="web.seed">
+          <Sloc>47</Sloc>
+          <Executable>14</Executable>
+          <Comments>7</Comments>
+          <Cc>3</Cc>
+          <Halstead>1610.9</Halstead>
+          <Mi>40.7</Mi>
         </Module>
         <Module Name="web.server">
           <Sloc>41</Sloc>
@@ -322,6 +330,22 @@
           <Halstead>986.5</Halstead>
           <Mi>43.6</Mi>
           <Type Name="RentalHTTPServer" />
+        </Module>
+        <Module Name="web.validation">
+          <Sloc>83</Sloc>
+          <Executable>48</Executable>
+          <Comments>7</Comments>
+          <Cc>13</Cc>
+          <Halstead>2880.9</Halstead>
+          <Mi>32.2</Mi>
+        </Module>
+        <Module Name="web.views">
+          <Sloc>84</Sloc>
+          <Executable>27</Executable>
+          <Comments>8</Comments>
+          <Cc>18</Cc>
+          <Halstead>3539.8</Halstead>
+          <Mi>30.8</Mi>
         </Module>
       </Modules>
     </Target>

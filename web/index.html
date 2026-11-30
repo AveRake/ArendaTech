@@ -6,90 +6,369 @@
   <title>АрендаТех — аренда техники для вуза</title>
   <style>
     :root {
-      --ink: #16202b;
-      --muted: #677585;
-      --line: #dfe5ec;
-      --bg: #f4f7fb;
+      --navy: #0c2340;
+      --navy-2: #153a63;
+      --blue: #1f5da8;
+      --blue-soft: #eaf1fb;
+      --gold: #c9a227;
+      --ink: #142033;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --bg: #f3f6fb;
       --card: #ffffff;
-      --primary: #1f4e8c;
-      --primary-dark: #173d70;
-      --accent: #c9a227;
-      --ok: #1d7a4c;
-      --error: #b3261e;
+      --ok: #15803d;
+      --warn: #b45309;
+      --danger: #b91c1c;
+      --violet: #6d28d9;
+      --radius: 18px;
+      --shadow: 0 18px 40px rgba(12, 35, 64, .08);
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                   "Helvetica Neue", Arial, sans-serif;
       color: var(--ink);
       background: var(--bg);
+      font-size: 15px;
+      line-height: 1.5;
     }
-    header {
-      background: var(--primary);
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    .wrap { width: min(1280px, 94vw); margin: 0 auto; }
+
+    /* header */
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: linear-gradient(120deg, var(--navy), var(--navy-2));
       color: #fff;
-      padding: 28px 0 24px;
+      border-bottom: 3px solid var(--gold);
     }
-    .wrap { width: min(1100px, 92vw); margin: 0 auto; }
-    .brand { display: flex; align-items: baseline; gap: 14px; }
-    .brand h1 { margin: 0; font-size: 30px; letter-spacing: .2px; }
-    .brand span { opacity: .8; font-size: 15px; }
-    .brand:after { content: ""; }
-    header p { margin: 8px 0 0; opacity: .85; font-size: 15px; }
-    main { padding: 26px 0 48px; }
-    .grid { display: grid; grid-template-columns: 380px 1fr; gap: 22px; }
-    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 22px;
-      box-shadow: 0 6px 18px rgba(22, 32, 43, .05);
+    .topbar-inner {
+      display: flex; align-items: center; gap: 28px;
+      min-height: 74px;
     }
-    h2 { margin: 0 0 16px; font-size: 19px; }
-    label { display: block; font-size: 13px; color: var(--muted); margin: 14px 0 6px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 40px; height: 40px; border-radius: 11px;
+      display: grid; place-items: center;
+      background: var(--gold); color: var(--navy);
+      font-weight: 800; font-size: 21px;
+    }
+    .brand strong { display: block; font-size: 19px; letter-spacing: .2px; }
+    .brand small { display: block; opacity: .72; font-size: 11.5px; }
+    .nav { display: flex; gap: 6px; margin-left: 10px; }
+    .nav a {
+      padding: 8px 13px; border-radius: 9px; font-size: 14px;
+      opacity: .82; transition: .2s;
+    }
+    .nav a:hover, .nav a.active { background: rgba(255,255,255,.1); opacity: 1; }
+    .nav .pill {
+      display: inline-block; min-width: 20px; padding: 1px 6px;
+      margin-left: 4px; border-radius: 999px; background: var(--gold);
+      color: var(--navy); font-size: 11px; font-weight: 800; text-align: center;
+    }
+    .live { margin-left: auto; font-size: 12.5px; opacity: .8; }
+    .live .dot {
+      display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+      background: #4ade80; margin-right: 6px; box-shadow: 0 0 0 4px rgba(74,222,128,.15);
+    }
+
+    /* hero */
+    main { padding: 30px 0 46px; }
+    .hero {
+      display: grid; grid-template-columns: 1.15fr .85fr;
+      gap: 26px; align-items: end; margin-bottom: 26px;
+    }
+    .eyebrow {
+      margin: 0 0 6px; color: var(--gold); font-size: 12px;
+      font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(26px, 3vw, 38px); line-height: 1.15; }
+    .hero p.lead { margin: 0; color: var(--muted); max-width: 640px; font-size: 15.5px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stat {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 14px; padding: 13px 15px; box-shadow: 0 8px 18px rgba(12,35,64,.04);
+    }
+    .stat span { display: block; color: var(--muted); font-size: 11.5px; }
+    .stat strong { display: block; margin-top: 2px; font-size: 21px; letter-spacing: -.3px; }
+    .stat.wide { grid-column: span 3; }
+    .stat.wide strong { font-size: 18px; }
+
+    /* panels */
+    .workspace {
+      display: grid; grid-template-columns: 410px minmax(0, 1fr);
+      gap: 22px; align-items: start;
+    }
+    .panel {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px;
+    }
+    .panel-head {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 16px;
+    }
+    .panel-head h2 { margin: 0; font-size: 20px; letter-spacing: -.2px; }
+    .panel-head .hint { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+    .sticky { position: sticky; top: 96px; }
+
+    /* form */
+    label { display: block; font-size: 12.5px; color: var(--muted); margin: 13px 0 6px; }
     input, select {
-      width: 100%; padding: 11px 12px; border: 1px solid var(--line);
-      border-radius: 9px; font-size: 15px; background: #fbfcfe; color: var(--ink);
+      width: 100%; min-height: 46px; padding: 10px 13px;
+      border: 1px solid var(--line); border-radius: 11px;
+      background: #fbfcfe; color: var(--ink); transition: .15s;
     }
-    input:focus, select:focus { outline: 2px solid #b9cde8; border-color: var(--primary); }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    button {
-      margin-top: 18px; width: 100%; padding: 12px; border: 0; border-radius: 9px;
-      background: var(--primary); color: #fff; font-size: 15px; cursor: pointer;
+    input:focus, select:focus {
+      outline: 3px solid #cfe0f7; border-color: var(--blue); background: #fff;
     }
-    button:hover { background: var(--primary-dark); }
-    button:disabled { opacity: .6; cursor: wait; }
-    .catalog { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 12px; }
-    .model { border: 1px solid var(--line); border-radius: 11px; padding: 14px; background: #fbfcfe; }
-    .model h3 { margin: 0 0 6px; font-size: 15px; }
-    .model .cat { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .6px; }
-    .model .spec { color: var(--muted); font-size: 13px; margin: 8px 0; min-height: 34px; }
-    .model .price { font-weight: 700; color: var(--primary); }
-    .model .stock { float: right; font-size: 12px; color: var(--ok); }
-    .result { margin-top: 22px; display: none; }
+    .row { display: grid; gap: 10px; }
+    .row.three { grid-template-columns: 1.35fr .75fr .65fr; }
+    .row.two { grid-template-columns: 1fr 1fr; }
+    .selected {
+      margin: 16px 0 4px; padding: 14px;
+      border: 1px dashed #b9cde8; border-radius: 13px;
+      background: linear-gradient(180deg, #f7faff, #eef4fc);
+    }
+    .selected .tag {
+      font-size: 11px; font-weight: 800; letter-spacing: 1px;
+      text-transform: uppercase; color: var(--blue);
+    }
+    .selected h3 { margin: 5px 0 3px; font-size: 15px; }
+    .selected .meta { color: var(--muted); font-size: 12.5px; }
+    .selected .rate { margin-top: 8px; font-weight: 800; color: var(--blue); }
+    .selected.empty { border-style: dashed; text-align: center; color: var(--muted); }
+    .link-btn {
+      border: 0; background: transparent; color: var(--blue);
+      font-weight: 700; font-size: 12.5px; padding: 6px 0; cursor: pointer;
+    }
+
+    .quote {
+      margin-top: 16px; border-radius: 14px; padding: 14px;
+      background: #f8fafc; border: 1px solid var(--line);
+    }
+    .quote-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      font-size: 12px; color: var(--muted); text-transform: uppercase;
+      letter-spacing: .8px; font-weight: 700; margin-bottom: 8px;
+    }
+    .quote-row {
+      display: flex; justify-content: space-between; gap: 10px;
+      padding: 3px 0; font-size: 13px;
+    }
+    .quote-row.discount span { color: var(--ok); }
+    .quote-total {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 8px; padding-top: 9px; border-top: 1px solid var(--line);
+      font-size: 13px; color: var(--muted);
+    }
+    .quote-total strong { font-size: 23px; color: var(--ink); letter-spacing: -.5px; }
+    .quote-placeholder { color: var(--muted); font-size: 13px; text-align: center; padding: 8px 0; }
+
+    .primary {
+      width: 100%; margin-top: 16px; padding: 13px; border: 0;
+      border-radius: 12px; cursor: pointer; font-weight: 800; font-size: 15px;
+      color: #fff; background: linear-gradient(120deg, var(--blue), var(--navy-2));
+      box-shadow: 0 10px 22px rgba(31,93,168,.25); transition: .2s;
+    }
+    .primary:hover { transform: translateY(-1px); box-shadow: 0 14px 26px rgba(31,93,168,.3); }
+    .primary:disabled { opacity: .65; transform: none; cursor: wait; }
+    .form-error { min-height: 18px; color: var(--danger); font-size: 12.5px; margin-top: 8px; }
+
+    .result {
+      display: none; margin-top: 18px; padding: 16px;
+      border-radius: 14px; border: 1px solid #bbf7d0; background: #f0fdf4;
+    }
     .result.show { display: block; }
-    .result h3 { margin: 0 0 8px; font-size: 17px; }
-    .result .sum { font-size: 26px; font-weight: 700; color: var(--primary); margin: 6px 0 12px; }
-    .result table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    .result td { padding: 6px 0; border-bottom: 1px solid var(--line); }
-    .result td:last-child { text-align: right; font-weight: 600; }
-    .error { color: var(--error); font-size: 14px; margin-top: 12px; min-height: 20px; }
-    .hint { color: var(--muted); font-size: 12px; margin-top: 10px; }
-    footer { color: var(--muted); font-size: 12px; text-align: center; padding: 18px 0 30px; }
+    .result-head { display: flex; align-items: center; justify-content: space-between; }
+    .result-id { font-weight: 800; }
+    .result-total { font-size: 27px; font-weight: 800; margin: 6px 0 2px; }
+    .result-meta { color: var(--muted); font-size: 12.5px; }
+    .result-note { color: var(--ok); font-size: 12.5px; margin-top: 5px; }
+
+    /* catalog */
+    .catalog-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .catalog-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .search { width: 230px; min-height: 40px; }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .chip {
+      border: 1px solid var(--line); background: #fff; color: var(--muted);
+      border-radius: 999px; padding: 7px 12px; font-size: 12.5px;
+      cursor: pointer; transition: .15s;
+    }
+    .chip:hover { border-color: #b9cde8; color: var(--blue); }
+    .chip.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .catalog-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 13px; margin-top: 15px;
+    }
+    .model-card {
+      position: relative; padding: 17px; border: 1.5px solid var(--line);
+      border-radius: 15px; background: #fff; cursor: pointer;
+      transition: .18s; display: flex; flex-direction: column; min-height: 196px;
+    }
+    .model-card:hover { border-color: #b9cde8; transform: translateY(-2px); box-shadow: 0 12px 24px rgba(12,35,64,.07); }
+    .model-card.selected {
+      border-color: var(--gold); background: linear-gradient(180deg, #fffdf5, #fff);
+      box-shadow: 0 0 0 3px rgba(201,162,39,.16);
+    }
+    .model-card.unavailable { opacity: .62; cursor: not-allowed; }
+    .model-top { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+    .category {
+      font-size: 10.5px; font-weight: 800; letter-spacing: 1px;
+      text-transform: uppercase; color: var(--blue);
+    }
+    .stock { font-size: 11px; color: var(--ok); white-space: nowrap; }
+    .stock.zero { color: var(--danger); }
+    .model-card h3 { margin: 9px 0 6px; font-size: 15px; line-height: 1.3; }
+    .specs { margin: 0; color: var(--muted); font-size: 12.5px; min-height: 36px; }
+    .model-footer { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 12px; }
+    .price { font-size: 20px; font-weight: 800; color: var(--navy); letter-spacing: -.4px; white-space: nowrap; }
+    .price span { font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+    .pick {
+      flex-shrink: 0;
+      font-size: 11.5px; font-weight: 800; color: var(--blue);
+      border: 1px solid #cfe0f7; border-radius: 999px; padding: 4px 9px;
+    }
+    .model-card.selected .pick { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+    .empty-state { display: none; text-align: center; color: var(--muted); padding: 26px 10px; }
+    .empty-state.show { display: block; }
+
+    /* requests */
+    .requests { margin-top: 22px; }
+    .filters { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+    .table-wrap { overflow-x: auto; margin: 4px -6px 0; padding: 0 6px; }
+    table { width: 100%; border-collapse: collapse; min-width: 900px; }
+    th {
+      text-align: left; font-size: 10.5px; letter-spacing: .9px;
+      text-transform: uppercase; color: var(--muted); font-weight: 800;
+      padding: 10px 10px; border-bottom: 1px solid var(--line); white-space: nowrap;
+    }
+    td { padding: 13px 10px; border-bottom: 1px solid #eef2f7; vertical-align: middle; font-size: 13.5px; }
+    tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: #fafcff; }
+    .req-id { font-weight: 800; color: var(--blue); white-space: nowrap; }
+    .who strong { display: block; font-size: 13.5px; }
+    .who small { color: var(--muted); font-size: 11.5px; }
+    .equip strong { display: block; font-size: 13.5px; }
+    .equip small { color: var(--muted); font-size: 11.5px; }
+    .period { white-space: nowrap; font-size: 12.5px; }
+    .period small { display: block; color: var(--muted); font-size: 11.5px; }
+    .money-cell { font-weight: 800; white-space: nowrap; }
+    .fine { display: block; color: var(--danger); font-size: 11px; font-weight: 600; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      border-radius: 999px; padding: 4px 9px; font-size: 11px; font-weight: 800;
+      white-space: nowrap;
+    }
+    .badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .status-pending { background: #fff7e6; color: var(--warn); }
+    .status-approved { background: #e8f1fd; color: var(--blue); }
+    .status-issued { background: #f1eafe; color: var(--violet); }
+    .status-closed { background: #e9f9ef; color: var(--ok); }
+    .status-rejected { background: #fdeaea; color: var(--danger); }
+    .actions { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+    .btn-xs {
+      border: 1px solid var(--line); background: #fff; border-radius: 8px;
+      padding: 5px 8px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+      transition: .15s; white-space: nowrap;
+    }
+    .btn-xs:hover { border-color: #b9cde8; background: #f7faff; }
+    .btn-xs.ok { color: var(--ok); border-color: #bbf7d0; background: #f0fdf4; }
+    .btn-xs.danger { color: var(--danger); border-color: #fecaca; background: #fff5f5; }
+    .btn-xs.blue { color: var(--blue); border-color: #cfe0f7; }
+    .btn-xs[disabled] { opacity: .5; cursor: wait; }
+    .condition {
+      min-height: 30px; padding: 3px 6px; font-size: 11.5px;
+      border-radius: 8px; width: auto;
+    }
+    .muted { color: var(--muted); font-size: 12px; }
+    .empty-requests { display: none; text-align: center; color: var(--muted); padding: 28px 10px; }
+    .empty-requests.show { display: block; }
+
+    footer {
+      border-top: 1px solid var(--line); color: var(--muted);
+      font-size: 12px; text-align: center; padding: 20px 0 34px;
+    }
+
+    .toast {
+      position: fixed; right: 24px; bottom: 24px; z-index: 50;
+      transform: translateY(18px); opacity: 0; pointer-events: none;
+      transition: .25s; background: var(--navy); color: #fff;
+      padding: 12px 18px; border-radius: 12px; font-size: 13.5px;
+      box-shadow: 0 16px 34px rgba(12,35,64,.3); max-width: 420px;
+    }
+    .toast.show { transform: none; opacity: 1; }
+    .toast.error { background: var(--danger); }
+
+    @media (max-width: 1000px) {
+      .workspace { grid-template-columns: 1fr; }
+      .sticky { position: static; }
+      .hero { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .topbar-inner { gap: 12px; flex-wrap: wrap; padding: 12px 0; }
+      .nav { order: 3; width: 100%; }
+      .live { display: none; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .stat.wide { grid-column: span 2; }
+      .row.three { grid-template-columns: 1fr 1fr; }
+      .row.three > :first-child { grid-column: span 2; }
+      .catalog-grid { grid-template-columns: 1fr 1fr; }
+      .search { width: 100%; }
+    }
+    @media (max-width: 480px) {
+      .catalog-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <div class="brand"><h1>АрендаТех</h1><span>сервис аренды техники для учебных учреждений</span></div>
-    <p>Ноутбуки, проекторы и фототехника для преподавателей и студентов</p>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark">А</span>
+      <span><strong>АрендаТех</strong><small>аренда техники для вуза</small></span>
+    </a>
+    <nav class="nav">
+      <a href="#order" class="active">Оформление</a>
+      <a href="#catalog">Каталог</a>
+      <a href="#requests">Заявки <span class="pill" id="nav-count">0</span></a>
+    </nav>
+    <div class="live"><span class="dot"></span>сервис online</div>
   </div>
 </header>
 
 <main class="wrap">
-  <div class="grid">
-    <section class="card">
-      <h2>Оформить заявку</h2>
+  <section class="hero">
+    <div>
+      <p class="eyebrow">ПК «АрендаТех» · версия 2.0</p>
+      <h1>Техника для занятий —<br>без бумажной волокиты</h1>
+      <p class="lead">Выберите оборудование в каталоге, оформите заявку и следите
+        за её статусом: от рассмотрения до выдачи и возврата.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span>Всего заявок</span><strong id="stat-requests">—</strong></div>
+      <div class="stat"><span>На рассмотрении</span><strong id="stat-pending">—</strong></div>
+      <div class="stat"><span>В выдаче</span><strong id="stat-issued">—</strong></div>
+      <div class="stat"><span>Доступно единиц</span><strong id="stat-units">—</strong></div>
+      <div class="stat"><span>Оборот аренды</span><strong id="stat-revenue">—</strong></div>
+      <div class="stat"><span>Штрафы</span><strong id="stat-fines">—</strong></div>
+    </div>
+  </section>
+
+  <div class="workspace">
+    <section class="panel sticky" id="order">
+      <div class="panel-head">
+        <div>
+          <h2>Новая заявка</h2>
+          <div class="hint">Модель выбирается в каталоге справа</div>
+        </div>
+      </div>
+
       <form id="request-form">
         <label for="full_name">ФИО</label>
         <input id="full_name" name="full_name" placeholder="Иванов Иван Иванович" required>
@@ -101,128 +380,513 @@
           <option value="guest">Гость — без скидки по роли</option>
         </select>
 
-        <label for="model_id">Модель техники</label>
-        <select id="model_id" name="model_id" required></select>
+        <div class="selected empty" id="selected-model">
+          Модель не выбрана — нажмите на карточку в каталоге
+        </div>
 
-        <div class="row">
+        <div class="row three">
           <div>
             <label for="start_date">Дата начала</label>
             <input id="start_date" name="start_date" type="date" required>
           </div>
           <div>
-            <label for="days">Срок, суток</label>
+            <label for="days">Суток</label>
             <input id="days" name="days" type="number" min="1" max="30" value="3" required>
+          </div>
+          <div>
+            <label for="quantity">Единиц</label>
+            <input id="quantity" name="quantity" type="number" min="1" max="5" value="1" required>
           </div>
         </div>
 
-        <button id="submit" type="submit">Отправить заявку</button>
-        <div class="hint">Скидки применяются автоматически: роль, срок аренды, объём заказа.</div>
-        <div class="error" id="error"></div>
+        <div class="quote" id="quote">
+          <div class="quote-placeholder">Выберите модель — покажем стоимость со скидками</div>
+        </div>
+
+        <button class="primary" id="submit" type="submit">Оформить заявку</button>
+        <div class="form-error" id="form-error"></div>
       </form>
 
-      <div class="result" id="result">
-        <h3>Заявка создана</h3>
-        <div class="sum" id="result-total"></div>
-        <table>
-          <tr><td>Номер заявки</td><td id="result-id"></td></tr>
-          <tr><td>Модель</td><td id="result-model"></td></tr>
-          <tr><td>Инвентарный номер</td><td id="result-unit"></td></tr>
-          <tr><td>Период</td><td id="result-period"></td></tr>
-          <tr><td>Стоимость без скидок</td><td id="result-subtotal"></td></tr>
-          <tr><td>Скидки</td><td id="result-discounts"></td></tr>
-          <tr><td>Статус</td><td id="result-status"></td></tr>
-        </table>
-      </div>
+      <div class="result" id="result"></div>
     </section>
 
-    <section class="card">
-      <h2>Каталог техники</h2>
-      <div class="catalog" id="catalog"></div>
+    <section class="panel" id="catalog">
+      <div class="panel-head catalog-head">
+        <div>
+          <h2>Каталог техники</h2>
+          <div class="hint" id="catalog-hint">Выберите модель — она подставится в заявку</div>
+        </div>
+        <div class="catalog-tools">
+          <input class="search" id="search" placeholder="Поиск: ноутбук, Canon…">
+        </div>
+      </div>
+      <div class="chips" id="category-chips"></div>
+      <div class="catalog-grid" id="catalog-grid"></div>
+      <div class="empty-state" id="catalog-empty">По вашему запросу ничего не найдено</div>
     </section>
   </div>
+
+  <section class="panel requests" id="requests">
+    <div class="panel-head">
+      <div>
+        <h2>Заявки</h2>
+        <div class="hint">Все оформленные заявки и управление их статусами</div>
+      </div>
+      <div class="filters" id="status-filters"></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>№</th>
+            <th>Заявитель</th>
+            <th>Техника</th>
+            <th>Период</th>
+            <th>Сумма</th>
+            <th>Статус</th>
+            <th>Действия</th>
+          </tr>
+        </thead>
+        <tbody id="requests-body"></tbody>
+      </table>
+    </div>
+    <div class="empty-requests" id="requests-empty">
+      Заявок пока нет. Выберите технику и оформите первую — она появится здесь.
+    </div>
+  </section>
 </main>
 
-<footer>ПК «АрендаТех» · версия 2.0 · НИУ ВШЭ, МИЭМ · 2026</footer>
+<footer>
+  ПК «АрендаТех» · версия 2.0 · НИУ ВШЭ, МИЭМ · 2026
+  <br>Демонстрационный стенд: действия администратора и техника доступны без авторизации.
+</footer>
+
+<div class="toast" id="toast"></div>
 
 <script>
-const money = value => new Intl.NumberFormat("ru-RU",
-  { style: "currency", currency: "RUB", maximumFractionDigits: 2 }).format(value);
+const state = {
+  models: [],
+  requests: [],
+  selectedId: null,
+  category: "all",
+  search: "",
+  status: "all",
+  quoteTimer: null,
+};
 
-function tomorrow() {
-  const d = new Date();
-  d.setDate(d.getDate() + 1);
-  return d.toISOString().slice(0, 10);
+const $ = (selector) => document.querySelector(selector);
+const money = (value) => new Intl.NumberFormat("ru-RU", {
+  style: "currency", currency: "RUB", maximumFractionDigits: 2,
+}).format(Number(value) || 0);
+const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+}[char]));
+const dt = (iso) => {
+  if (!iso) return "—";
+  const [year, month, day] = iso.split("-");
+  return `${day}.${month}.${year}`;
+};
+const isoDate = (date) => [
+  date.getFullYear(),
+  String(date.getMonth() + 1).padStart(2, "0"),
+  String(date.getDate()).padStart(2, "0"),
+].join("-");
+
+async function api(path, options = {}) {
+  const response = await fetch(path, {
+    headers: { "Content-Type": "application/json" },
+    ...options,
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || "Ошибка сервера");
+  return data;
 }
 
-async function loadCatalog() {
-  const response = await fetch("/api/models");
-  const data = await response.json();
-  const select = document.getElementById("model_id");
-  const catalog = document.getElementById("catalog");
-  select.innerHTML = "";
-  catalog.innerHTML = "";
-  for (const model of data.models) {
-    const option = document.createElement("option");
-    option.value = model.id;
-    option.textContent = `${model.name} — ${money(model.daily_rate)}/сут.`;
-    select.appendChild(option);
+let toastTimer;
+function toast(message, kind = "ok") {
+  const element = $("#toast");
+  element.textContent = message;
+  element.className = `toast show ${kind === "error" ? "error" : ""}`;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => element.classList.remove("show"), 3200);
+}
 
-    const card = document.createElement("article");
-    card.className = "model";
-    card.innerHTML = `
-      <span class="stock">свободно ${model.units_available} из ${model.units_total}</span>
-      <div class="cat">${model.category}</div>
-      <h3>${model.name}</h3>
-      <div class="spec">${model.characteristics}</div>
-      <div class="price">${money(model.daily_rate)} / сутки</div>`;
-    catalog.appendChild(card);
+function selectedModel() {
+  return state.models.find((model) => model.id === state.selectedId) || null;
+}
+
+function renderStats(stats) {
+  const pending = state.requests.filter((r) => r.status_code === "pending").length;
+  const issued = state.requests.filter((r) => r.status_code === "issued").length;
+  $("#stat-requests").textContent = stats.requests_total;
+  $("#stat-pending").textContent = pending;
+  $("#stat-issued").textContent = issued;
+  $("#stat-units").textContent = stats.units_available;
+  $("#stat-revenue").textContent = money(stats.revenue);
+  $("#stat-fines").textContent = money(stats.fines_total);
+}
+
+function renderCategories() {
+  const categories = ["all", ...new Set(state.models.map((m) => m.category))];
+  $("#category-chips").innerHTML = categories.map((category) => `
+    <button type="button" class="chip ${state.category === category ? "active" : ""}"
+      data-category="${esc(category)}">
+      ${category === "all" ? "Все категории" : esc(category)}
+    </button>`).join("");
+}
+
+function renderCatalog() {
+  const query = state.search.trim().toLowerCase();
+  const models = state.models.filter((model) => {
+    const matchesCategory = state.category === "all" || model.category === state.category;
+    const haystack = `${model.name} ${model.category} ${model.characteristics}`.toLowerCase();
+    return matchesCategory && (!query || haystack.includes(query));
+  });
+  $("#catalog-empty").classList.toggle("show", models.length === 0);
+  $("#catalog-hint").textContent = models.length
+    ? `Доступно моделей: ${models.length} · выберите карточку`
+    : "Ничего не найдено";
+  $("#catalog-grid").innerHTML = models.map((model) => {
+    const selected = model.id === state.selectedId;
+    const unavailable = model.units_available === 0;
+    return `
+      <article class="model-card ${selected ? "selected" : ""} ${unavailable ? "unavailable" : ""}"
+               data-id="${model.id}" tabindex="0">
+        <div class="model-top">
+          <span class="category">${esc(model.category)}</span>
+          <span class="stock ${unavailable ? "zero" : ""}">
+            ${unavailable ? "нет в наличии" : `свободно ${model.units_available} из ${model.units_total}`}
+          </span>
+        </div>
+        <h3>${esc(model.name)}</h3>
+        <p class="specs">${esc(model.characteristics)}</p>
+        <div class="model-footer">
+          <div class="price">${money(model.daily_rate)}<span> / сутки</span></div>
+          <span class="pick">${selected ? "✓ выбрано" : "выбрать"}</span>
+        </div>
+      </article>`;
+  }).join("");
+}
+
+function renderSelected() {
+  const model = selectedModel();
+  const box = $("#selected-model");
+  if (!model) {
+    box.className = "selected empty";
+    box.textContent = "Модель не выбрана — нажмите на карточку в каталоге";
+    return;
+  }
+  box.className = "selected";
+  box.innerHTML = `
+    <div class="tag">Выбранная модель</div>
+    <h3>${esc(model.name)}</h3>
+    <div class="meta">${esc(model.characteristics)} · ${esc(model.category)}</div>
+    <div class="rate">${money(model.daily_rate)} / сутки
+      <span class="muted">· свободно ${model.units_available} из ${model.units_total}</span>
+    </div>`;
+}
+
+function renderQuote(quote, model) {
+  if (!quote) {
+    $("#quote").innerHTML =
+      '<div class="quote-placeholder">Выберите модель — покажем стоимость со скидками</div>';
+    return;
+  }
+  const discounts = quote.discounts.length
+    ? quote.discounts.map((line) =>
+        `<div class="quote-row discount"><span>${esc(line)}</span><b>применена</b></div>`).join("")
+    : '<div class="quote-row"><span>Скидки</span><b>нет</b></div>';
+  $("#quote").innerHTML = `
+    <div class="quote-head">
+      <span>Предварительный расчёт</span>
+      <span>${quote.quantity} × ${quote.days} сут.</span>
+    </div>
+    <div class="quote-row">
+      <span>${esc(model.name)} · ${money(quote.daily_rate)}/сут.</span>
+      <b>${money(quote.subtotal)}</b>
+    </div>
+    ${discounts}
+    <div class="quote-total"><span>Итого</span><strong>${money(quote.total)}</strong></div>`;
+}
+
+async function refreshQuote() {
+  clearTimeout(state.quoteTimer);
+  const model = selectedModel();
+  const days = Number($("#days").value);
+  const quantity = Number($("#quantity").value);
+  if (!model) {
+    renderQuote(null);
+    return;
+  }
+  if (!(days >= 1 && days <= 30) || !(quantity >= 1 && quantity <= 5)) {
+    $("#quote").innerHTML =
+      '<div class="quote-placeholder">Срок — 1–30 суток, количество — 1–5 единиц</div>';
+    return;
+  }
+  state.quoteTimer = setTimeout(async () => {
+    try {
+      const quote = await api("/api/quote", {
+        method: "POST",
+        body: JSON.stringify({
+          role: $("#role").value,
+          model_id: model.id,
+          days,
+          quantity,
+        }),
+      });
+      renderQuote(quote, model);
+    } catch (error) {
+      $("#quote").innerHTML =
+        `<div class="quote-placeholder">${esc(error.message)}</div>`;
+    }
+  }, 220);
+}
+
+function selectModel(id) {
+  const model = state.models.find((item) => item.id === id);
+  if (!model) return;
+  if (model.units_available === 0) {
+    toast("На эту модель сейчас нет свободных единиц", "error");
+    return;
+  }
+  state.selectedId = id;
+  renderCatalog();
+  renderSelected();
+  refreshQuote();
+  $("#order").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function showResult(request) {
+  const result = $("#result");
+  result.classList.add("show");
+  result.innerHTML = `
+    <div class="result-head">
+      <span class="result-id">Заявка №${request.id}</span>
+      <span class="badge status-${request.status_code}">${esc(request.status)}</span>
+    </div>
+    <div class="result-total">${money(request.total)}</div>
+    <div class="result-meta">
+      ${esc(request.models.join(", "))} · ${request.unit_count} ед. ·
+      ${dt(request.start_date)} — ${dt(request.end_date)}
+    </div>
+    <div class="result-note">
+      ${request.discounts.length ? esc(request.discounts.join("; ")) : "Без скидок"}
+    </div>`;
+}
+
+const statuses = [
+  ["all", "Все"],
+  ["pending", "На рассмотрении"],
+  ["approved", "Одобрена"],
+  ["issued", "Выдана"],
+  ["closed", "Закрыта"],
+  ["rejected", "Отклонена"],
+];
+
+function renderStatusFilters() {
+  $("#status-filters").innerHTML = statuses.map(([code, label]) => {
+    const count = code === "all"
+      ? state.requests.length
+      : state.requests.filter((request) => request.status_code === code).length;
+    return `<button type="button" class="chip ${state.status === code ? "active" : ""}"
+      data-status="${code}">${label}${count ? ` · ${count}` : ""}</button>`;
+  }).join("");
+}
+
+function actionButtons(request) {
+  if (request.status_code === "pending") {
+    return `
+      <button class="btn-xs ok" data-action="approve" data-id="${request.id}">Одобрить</button>
+      <button class="btn-xs danger" data-action="reject" data-id="${request.id}">Отклонить</button>`;
+  }
+  if (request.status_code === "approved") {
+    return `<button class="btn-xs blue" data-action="issue" data-id="${request.id}">Выдать</button>`;
+  }
+  if (request.status_code === "issued") {
+    return `
+      <select class="condition" aria-label="Состояние при возврате">
+        <option value="good">Хорошее</option>
+        <option value="damaged">Повреждена</option>
+        <option value="lost">Утеряна</option>
+      </select>
+      <button class="btn-xs ok" data-action="return" data-id="${request.id}">Принять</button>`;
+  }
+  if (request.status_code === "closed") {
+    return `<span class="muted">${esc(request.issue?.condition || "закрыта")}</span>`;
+  }
+  return `<span class="muted">${esc(request.reject_reason || "—")}</span>`;
+}
+
+function renderRequests() {
+  const requests = state.requests.filter((request) =>
+    state.status === "all" || request.status_code === state.status);
+  $("#requests-empty").classList.toggle("show", requests.length === 0);
+  $("#requests-body").innerHTML = requests.map((request) => {
+    const units = request.units.join(", ");
+    const fines = request.fines_total
+      ? `<span class="fine">штраф ${money(request.fines_total)}</span>` : "";
+    return `
+      <tr>
+        <td class="req-id">#${request.id}</td>
+        <td class="who">
+          <strong>${esc(request.user)}</strong>
+          <small>${esc(request.role)}</small>
+        </td>
+        <td class="equip">
+          <strong>${esc(request.models.join(", "))}</strong>
+          <small>${esc(units)}${request.unit_count > 1 ? ` · ${request.unit_count} ед.` : ""}</small>
+        </td>
+        <td class="period">
+          ${dt(request.start_date)} — ${dt(request.end_date)}
+          <small>${request.days} сут.</small>
+        </td>
+        <td class="money-cell">${money(request.total)}${fines}</td>
+        <td><span class="badge status-${request.status_code}">${esc(request.status)}</span></td>
+        <td><div class="actions">${actionButtons(request)}</div></td>
+      </tr>`;
+  }).join("");
+}
+
+async function refreshAll() {
+  const [models, requests, stats] = await Promise.all([
+    api("/api/models"),
+    api("/api/requests"),
+    api("/api/report"),
+  ]);
+  state.models = models.models;
+  state.requests = requests.requests;
+  if (state.selectedId === null
+      || !state.models.some((model) => model.id === state.selectedId)) {
+    const first = state.models.find((model) => model.units_available > 0)
+      || state.models[0];
+    state.selectedId = first ? first.id : null;
+  }
+  $("#nav-count").textContent = state.requests.length;
+  renderStats(stats);
+  renderCategories();
+  renderCatalog();
+  renderSelected();
+  renderStatusFilters();
+  renderRequests();
+  refreshQuote();
+}
+
+async function act(requestId, action, payload) {
+  try {
+    await api(`/api/requests/${requestId}/${action}`, {
+      method: "POST",
+      body: JSON.stringify(payload || {}),
+    });
+    const labels = {
+      approve: "Заявка одобрена",
+      reject: "Заявка отклонена",
+      issue: "Техника выдана",
+      return: "Возврат оформлен",
+    };
+    toast(labels[action] || "Готово");
+    await refreshAll();
+  } catch (error) {
+    toast(error.message, "error");
   }
 }
 
-document.getElementById("request-form").addEventListener("submit", async event => {
-  event.preventDefault();
-  const button = document.getElementById("submit");
-  const error = document.getElementById("error");
-  const result = document.getElementById("result");
-  error.textContent = "";
-  result.classList.remove("show");
-  button.disabled = true;
-  try {
-    const payload = {
-      full_name: document.getElementById("full_name").value,
-      role: document.getElementById("role").value,
-      model_id: Number(document.getElementById("model_id").value),
-      start_date: document.getElementById("start_date").value,
-      days: Number(document.getElementById("days").value),
-    };
-    const response = await fetch("/api/requests", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.error || "Не удалось создать заявку");
-    document.getElementById("result-total").textContent = money(data.total);
-    document.getElementById("result-id").textContent = data.id;
-    document.getElementById("result-model").textContent = data.model;
-    document.getElementById("result-unit").textContent = data.inventory_number;
-    document.getElementById("result-period").textContent =
-      `${data.start_date} — ${data.end_date} (${data.days} сут.)`;
-    document.getElementById("result-subtotal").textContent = money(data.subtotal);
-    document.getElementById("result-discounts").textContent =
-      data.discounts.length ? data.discounts.join("; ") : "нет";
-    document.getElementById("result-status").textContent = data.status;
-    result.classList.add("show");
-    await loadCatalog();
-  } catch (err) {
-    error.textContent = err.message;
-  } finally {
-    button.disabled = false;
+$("#category-chips").addEventListener("click", (event) => {
+  const chip = event.target.closest("[data-category]");
+  if (!chip) return;
+  state.category = chip.dataset.category;
+  renderCategories();
+  renderCatalog();
+});
+
+$("#catalog-grid").addEventListener("click", (event) => {
+  const card = event.target.closest(".model-card");
+  if (card) selectModel(Number(card.dataset.id));
+});
+
+$("#catalog-grid").addEventListener("keydown", (event) => {
+  if (event.key !== "Enter" && event.key !== " ") return;
+  const card = event.target.closest(".model-card");
+  if (card) {
+    event.preventDefault();
+    selectModel(Number(card.dataset.id));
   }
 });
 
-document.getElementById("start_date").value = tomorrow();
-loadCatalog();
+$("#search").addEventListener("input", (event) => {
+  state.search = event.target.value;
+  renderCatalog();
+});
+
+$("#status-filters").addEventListener("click", (event) => {
+  const chip = event.target.closest("[data-status]");
+  if (!chip) return;
+  state.status = chip.dataset.status;
+  renderStatusFilters();
+  renderRequests();
+});
+
+$("#requests-body").addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-action]");
+  if (!button) return;
+  const payload = {};
+  if (button.dataset.action === "return") {
+    payload.condition = button.closest("tr").querySelector(".condition").value;
+  }
+  if (button.dataset.action === "reject") {
+    payload.reason = "Отклонено администратором";
+  }
+  button.disabled = true;
+  act(Number(button.dataset.id), button.dataset.action, payload)
+    .finally(() => { button.disabled = false; });
+});
+
+$("#role").addEventListener("change", refreshQuote);
+$("#days").addEventListener("input", refreshQuote);
+$("#quantity").addEventListener("input", refreshQuote);
+
+$("#request-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const model = selectedModel();
+  const errorBox = $("#form-error");
+  errorBox.textContent = "";
+  if (!model) {
+    errorBox.textContent = "Сначала выберите модель в каталоге";
+    $("#catalog").scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
+  }
+  const button = $("#submit");
+  button.disabled = true;
+  button.textContent = "Отправляем…";
+  try {
+    const request = await api("/api/requests", {
+      method: "POST",
+      body: JSON.stringify({
+        full_name: $("#full_name").value,
+        role: $("#role").value,
+        model_id: model.id,
+        start_date: $("#start_date").value,
+        days: Number($("#days").value),
+        quantity: Number($("#quantity").value),
+      }),
+    });
+    showResult(request);
+    toast(`Заявка №${request.id} создана`);
+    await refreshAll();
+    $("#requests").scrollIntoView({ behavior: "smooth", block: "start" });
+  } catch (error) {
+    errorBox.textContent = error.message;
+    toast(error.message, "error");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Оформить заявку";
+  }
+});
+
+const tomorrow = new Date();
+tomorrow.setDate(tomorrow.getDate() + 1);
+$("#start_date").value = isoDate(tomorrow);
+
+refreshAll().catch((error) => toast(error.message, "error"));
 </script>
 </body>
 </html>

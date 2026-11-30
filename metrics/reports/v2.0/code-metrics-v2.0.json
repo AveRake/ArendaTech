@@ -1,7 +1,7 @@
 {
   "label": "v2.0",
-  "generated": "2026-11-29T22:39:46",
-  "root": "/private/tmp/arenda-merge",
+  "generated": "2026-11-30T19:39:51",
+  "root": "/Users/averake/Documents/Study/ВШЭ/ТРПО/project",
   "config": {
     "CA1501": 3.0,
     "CA1502": 10.0,
@@ -9,13 +9,13 @@
     "CA1506": 20.0
   },
   "summary": {
-    "modules": 34,
-    "sloc": 2507,
-    "executable": 1206,
-    "comments": 435,
+    "modules": 37,
+    "sloc": 2772,
+    "executable": 1318,
+    "comments": 463,
     "classes": 46,
-    "functions": 231,
-    "min_mi": 22.3,
+    "functions": 248,
+    "min_mi": 20.8,
     "max_cc": 10,
     "violations": 0
   },
@@ -2428,81 +2428,97 @@
     {
       "name": "web.application",
       "path": "web/application.py",
-      "sloc": 153,
-      "executable": 75,
-      "comments": 13,
-      "cc": 19,
-      "halstead": 7409.1,
-      "mi": 22.7,
+      "sloc": 182,
+      "executable": 84,
+      "comments": 19,
+      "cc": 18,
+      "halstead": 8362.8,
+      "mi": 20.8,
       "zone": "зелёная",
       "functions": [
         {
           "name": "__init__",
-          "line": 23,
-          "sloc": 4,
+          "line": 36,
+          "sloc": 5,
           "cc": 1,
-          "halstead": 141.8,
-          "mi": 71.7
+          "halstead": 219.6,
+          "mi": 68.2
         },
         {
           "name": "service",
-          "line": 29,
+          "line": 43,
           "sloc": 2,
           "cc": 1,
           "halstead": 41.5,
           "mi": 82.0
         },
         {
-          "name": "_seed",
-          "line": 32,
-          "sloc": 20,
-          "cc": 3,
-          "halstead": 838.3,
-          "mi": 50.7
-        },
-        {
           "name": "catalog",
-          "line": 54,
-          "sloc": 14,
+          "line": 47,
+          "sloc": 16,
           "cc": 3,
           "halstead": 535.0,
-          "mi": 55.5
+          "mi": 54.2
+        },
+        {
+          "name": "list_requests",
+          "line": 65,
+          "sloc": 9,
+          "cc": 2,
+          "halstead": 285.0,
+          "mi": 61.7
+        },
+        {
+          "name": "quote",
+          "line": 76,
+          "sloc": 19,
+          "cc": 2,
+          "halstead": 876.9,
+          "mi": 51.2
         },
         {
           "name": "create_request",
-          "line": 71,
-          "sloc": 23,
-          "cc": 1,
-          "halstead": 991.6,
-          "mi": 49.2
-        },
-        {
-          "name": "_validate",
-          "line": 95,
-          "sloc": 16,
-          "cc": 6,
-          "halstead": 957.7,
-          "mi": 52.1
-        },
-        {
-          "name": "_parse_numbers",
-          "line": 113,
+          "line": 98,
           "sloc": 12,
-          "cc": 4,
-          "halstead": 436.0,
-          "mi": 57.4
+          "cc": 1,
+          "halstead": 426.9,
+          "mi": 57.9
         },
         {
-          "name": "_find_free_unit",
-          "line": 126,
-          "sloc": 8,
+          "name": "request_action",
+          "line": 113,
+          "sloc": 20,
+          "cc": 6,
+          "halstead": 929.2,
+          "mi": 50.0
+        },
+        {
+          "name": "_return_request",
+          "line": 134,
+          "sloc": 12,
           "cc": 3,
-          "halstead": 327.0,
-          "mi": 62.3
+          "halstead": 542.6,
+          "mi": 56.9
+        },
+        {
+          "name": "_request_view",
+          "line": 147,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 82.0,
+          "mi": 79.9
+        },
+        {
+          "name": "_find_free_units",
+          "line": 150,
+          "sloc": 13,
+          "cc": 3,
+          "halstead": 602.5,
+          "mi": 55.8
         },
         {
           "name": "_is_busy",
-          "line": 135,
+          "line": 164,
           "sloc": 5,
           "cc": 3,
           "halstead": 218.3,
@@ -2510,7 +2526,7 @@
         },
         {
           "name": "_make_user",
-          "line": 141,
+          "line": 170,
           "sloc": 13,
           "cc": 3,
           "halstead": 574.8,
@@ -2520,42 +2536,42 @@
       "classes": [
         {
           "name": "RentalWebApp",
-          "line": 22,
+          "line": 35,
           "dit": 1,
-          "coupling": 7
+          "coupling": 11
         }
       ]
     },
     {
       "name": "web.handlers",
       "path": "web/handlers.py",
-      "sloc": 66,
-      "executable": 43,
+      "sloc": 88,
+      "executable": 57,
       "comments": 6,
-      "cc": 11,
-      "halstead": 3066.8,
-      "mi": 34.4,
+      "cc": 16,
+      "halstead": 4323.9,
+      "mi": 30.0,
       "zone": "зелёная",
       "functions": [
         {
           "name": "do_GET",
-          "line": 20,
-          "sloc": 10,
-          "cc": 4,
-          "halstead": 510.5,
-          "mi": 58.7
+          "line": 25,
+          "sloc": 13,
+          "cc": 5,
+          "halstead": 681.0,
+          "mi": 55.2
         },
         {
           "name": "do_POST",
-          "line": 31,
-          "sloc": 15,
-          "cc": 6,
-          "halstead": 671.2,
-          "mi": 53.7
+          "line": 39,
+          "sloc": 29,
+          "cc": 10,
+          "halstead": 1464.9,
+          "mi": 44.6
         },
         {
           "name": "_read_json",
-          "line": 47,
+          "line": 69,
           "sloc": 5,
           "cc": 3,
           "halstead": 240.4,
@@ -2563,7 +2579,7 @@
         },
         {
           "name": "_send_json",
-          "line": 53,
+          "line": 75,
           "sloc": 3,
           "cc": 1,
           "halstead": 197.2,
@@ -2571,7 +2587,7 @@
         },
         {
           "name": "_send_bytes",
-          "line": 57,
+          "line": 79,
           "sloc": 7,
           "cc": 1,
           "halstead": 296.1,
@@ -2579,7 +2595,7 @@
         },
         {
           "name": "log_message",
-          "line": 65,
+          "line": 87,
           "sloc": 2,
           "cc": 1,
           "halstead": 104.0,
@@ -2589,11 +2605,33 @@
       "classes": [
         {
           "name": "RentalRequestHandler",
-          "line": 17,
+          "line": 22,
           "dit": 1,
-          "coupling": 5
+          "coupling": 8
         }
       ]
+    },
+    {
+      "name": "web.seed",
+      "path": "web/seed.py",
+      "sloc": 47,
+      "executable": 14,
+      "comments": 7,
+      "cc": 3,
+      "halstead": 1610.9,
+      "mi": 40.7,
+      "zone": "зелёная",
+      "functions": [
+        {
+          "name": "seed_catalog",
+          "line": 12,
+          "sloc": 36,
+          "cc": 3,
+          "halstead": 1555.2,
+          "mi": 43.3
+        }
+      ],
+      "classes": []
     },
     {
       "name": "web.server",
@@ -2631,6 +2669,146 @@
           "coupling": 1
         }
       ]
+    },
+    {
+      "name": "web.validation",
+      "path": "web/validation.py",
+      "sloc": 83,
+      "executable": 48,
+      "comments": 7,
+      "cc": 13,
+      "halstead": 2880.9,
+      "mi": 32.2,
+      "zone": "зелёная",
+      "functions": [
+        {
+          "name": "validate_request",
+          "line": 20,
+          "sloc": 14,
+          "cc": 3,
+          "halstead": 596.9,
+          "mi": 55.2
+        },
+        {
+          "name": "validate_quote",
+          "line": 37,
+          "sloc": 9,
+          "cc": 2,
+          "halstead": 286.6,
+          "mi": 61.7
+        },
+        {
+          "name": "parse_role",
+          "line": 48,
+          "sloc": 5,
+          "cc": 2,
+          "halstead": 185.8,
+          "mi": 68.6
+        },
+        {
+          "name": "parse_numbers",
+          "line": 55,
+          "sloc": 12,
+          "cc": 5,
+          "halstead": 532.2,
+          "mi": 56.7
+        },
+        {
+          "name": "parse_start",
+          "line": 69,
+          "sloc": 8,
+          "cc": 4,
+          "halstead": 333.4,
+          "mi": 62.1
+        },
+        {
+          "name": "_as_int",
+          "line": 79,
+          "sloc": 5,
+          "cc": 2,
+          "halstead": 153.7,
+          "mi": 69.2
+        }
+      ],
+      "classes": []
+    },
+    {
+      "name": "web.views",
+      "path": "web/views.py",
+      "sloc": 84,
+      "executable": 27,
+      "comments": 8,
+      "cc": 18,
+      "halstead": 3539.8,
+      "mi": 30.8,
+      "zone": "зелёная",
+      "functions": [
+        {
+          "name": "find_issue",
+          "line": 11,
+          "sloc": 5,
+          "cc": 3,
+          "halstead": 138.3,
+          "mi": 69.4
+        },
+        {
+          "name": "fines_for",
+          "line": 19,
+          "sloc": 7,
+          "cc": 4,
+          "halstead": 218.3,
+          "mi": 64.6
+        },
+        {
+          "name": "request_view",
+          "line": 29,
+          "sloc": 28,
+          "cc": 8,
+          "halstead": 1722.9,
+          "mi": 44.7
+        },
+        {
+          "name": "_issue_view",
+          "line": 59,
+          "sloc": 8,
+          "cc": 3,
+          "halstead": 277.3,
+          "mi": 62.8
+        },
+        {
+          "name": "_fine_view",
+          "line": 69,
+          "sloc": 2,
+          "cc": 1,
+          "halstead": 110.4,
+          "mi": 79.0
+        },
+        {
+          "name": "_price",
+          "line": 73,
+          "sloc": 2,
+          "cc": 2,
+          "halstead": 112.6,
+          "mi": 78.8
+        },
+        {
+          "name": "_role_title",
+          "line": 77,
+          "sloc": 3,
+          "cc": 2,
+          "halstead": 112.4,
+          "mi": 75.0
+        },
+        {
+          "name": "_role_code",
+          "line": 82,
+          "sloc": 3,
+          "cc": 2,
+          "halstead": 112.4,
+          "mi": 75.0
+        }
+      ],
+      "classes": []
     }
   ],
   "violations": []

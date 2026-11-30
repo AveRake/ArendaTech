@@ -373,7 +373,7 @@ def _xml_metrics(node, item):
 ## @brief Записать CSV-отчёт
 def write_csv(path: Path, payload: dict) -> None:
     with path.open("w", encoding="utf-8", newline="") as stream:
-        writer = csv.writer(stream)
+        writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(["kind", "module", "entity", "sloc", "cc",
                          "mi", "dit", "coupling"])
         for module in payload["modules"]:

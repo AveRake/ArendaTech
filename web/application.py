@@ -2,20 +2,33 @@
 #  @brief Прикладной слой веб-адаптера «АрендаТех»
 #  @author Колганов И.А.
 #  @date 2026-10-05
-#  @version 2.0
+#  @version 2.1
 #
 #  @details Адаптер публикует существующий сервис RentalService по HTTP.
 #  Бизнес-логика не дублируется: заявка создаётся через RequestDesk,
 #  стоимость считает PriceCalculator, доступность — домен.
+#  Валидация вынесена в validation.py, представление — в views.py,
+#  каталог — в seed.py.
 
 import threading
-from datetime import date, timedelta
+from datetime import date
+from types import SimpleNamespace
 
 from src.domain import (
-    Guest, NotAvailableError, Student, Teacher, ValidationError,
-    reserving_requests,
+    Guest, NotAvailableError, ReturnCondition, Student, Teacher,
+    ValidationError, EquipmentUnit, reserving_requests,
 )
 from src.service import RentalService
+
+from .seed import seed_catalog
+from .validation import ROLE_MAP, validate_quote, validate_request
+from .views import find_issue, request_view
+
+RETURN_MAP = {
+    "good": ReturnCondition.GOOD,
+    "damaged": ReturnCondition.DAMAGED,
+    "lost": ReturnCondition.LOST,
+}
 
 
 ## @brief Прикладной слой веб-адаптера
@@ -23,32 +36,12 @@ class RentalWebApp:
     def __init__(self, units_per_model: int = 40):
         self._lock = threading.Lock()
         self._service = RentalService()
-        self._seed(units_per_model)
+        (self.admin, self.technician,
+         self.models) = seed_catalog(self._service, units_per_model)
 
     @property
     def service(self) -> RentalService:
         return self._service
-
-    def _seed(self, units_per_model: int) -> None:
-        service = self._service
-        self.admin = service.add_employee(
-            "Администратор пункта выдачи", "admin@example.com",
-            "+7 999 000-00-00", "T-100",
-        )
-        laptops = service.add_category("Ноутбуки", 0.5)
-        projectors = service.add_category("Проекторы", 1.0)
-        cameras = service.add_category("Фототехника", 1.5)
-        self.models = [
-            service.add_model("Ноутбук Lenovo ThinkPad E14", laptops,
-                              "16 ГБ / 512 ГБ SSD", 500.0),
-            service.add_model("Проектор Epson EB-X51", projectors,
-                              "XGA, 3800 лм", 700.0),
-            service.add_model("Фотоаппарат Canon EOS 250D", cameras,
-                              "24 Мп, kit 18-55", 900.0),
-        ]
-        for model in self.models:
-            for index in range(1, units_per_model + 1):
-                service.add_unit(model, f"INV-{model.id:02d}-{index:03d}")
 
     ## @brief Каталог моделей с числом единиц
     def catalog(self) -> list:
@@ -62,75 +55,111 @@ class RentalWebApp:
                 "characteristics": model._characteristics,
                 "daily_rate": model.daily_rate,
                 "units_total": len(units),
-                "units_available": sum(1 for unit in units if unit.is_available()),
+                "units_available": sum(
+                    1 for unit in units if unit.is_available()
+                ),
             })
         return result
+
+    ## @brief Список всех заявок, новые сверху
+    def list_requests(self) -> dict:
+        with self._lock:
+            requests = sorted(self._service.registry.requests(),
+                              key=lambda item: item.id, reverse=True)
+            return {
+                "requests": [
+                    self._request_view(item) for item in requests
+                ]
+            }
+
+    ## @brief Предварительный расчёт стоимости
+    def quote(self, payload: dict) -> dict:
+        data = validate_quote(payload)
+        model = self._service.registry.get_model(data["model_id"])
+        units = [
+            EquipmentUnit(-index, f"QUOTE-{index}", model)
+            for index in range(1, data["quantity"] + 1)
+        ]
+        user = SimpleNamespace(role=ROLE_MAP[data["role"]])
+        price = self._service.pricing.calculate(units, user, data["days"])
+        return {
+            "model": model.name,
+            "daily_rate": model.daily_rate,
+            "days": data["days"],
+            "quantity": data["quantity"],
+            "subtotal": price.subtotal,
+            "discount_amount": price.discount_amount,
+            "discounts": list(price.lines),
+            "total": price.total,
+        }
 
     ## @brief Создать заявку из данных формы
     #  @return (HTTP-код, словарь ответа)
     def create_request(self, payload: dict):
         with self._lock:
-            data = self._validate(payload)
-            unit = self._find_free_unit(
-                data["model_id"], data["start"], data["end"]
+            data = validate_request(payload)
+            units = self._find_free_units(
+                data["model_id"], data["start"], data["end"],
+                data["quantity"],
             )
             user = self._make_user(data)
             request = self._service.create_request(
-                user, [unit], data["start"], data["end"]
+                user, units, data["start"], data["end"]
             )
-            return 201, {
-                "id": request.id,
-                "status": request.status.value,
-                "model": unit.model.name,
-                "inventory_number": unit.inventory_number,
-                "start_date": request.start_date.isoformat(),
-                "end_date": request.end_date.isoformat(),
-                "days": request.days,
-                "subtotal": request.price.subtotal,
-                "discount_amount": request.price.discount_amount,
-                "discounts": list(request.price.lines),
-                "total": request.price.total,
-            }
+            return 201, self._request_view(request)
 
-    def _validate(self, payload: dict) -> dict:
-        if not isinstance(payload, dict):
-            raise ValidationError("Ожидается JSON-объект")
-        full_name = str(payload.get("full_name", "")).strip()
-        if not full_name:
-            raise ValidationError("Укажите ФИО")
-        role = str(payload.get("role", "student")).strip()
-        if role not in ("student", "teacher", "guest"):
-            raise ValidationError("Роль должна быть student, teacher или guest")
-        model_id, days = self._parse_numbers(payload)
-        start = payload.get("start_date") or date.today() + timedelta(days=1)
-        start = date.fromisoformat(start) if isinstance(start, str) else start
-        return {
-            "full_name": full_name, "role": role, "model_id": model_id,
-            "days": days, "start": start, "end": start + timedelta(days=days),
-        }
+    ## @brief Действие администратора или техника над заявкой
+    #  @return (HTTP-код, словарь ответа)
+    def request_action(self, request_id: int, action: str,
+                       payload: dict | None = None):
+        payload = payload or {}
+        with self._lock:
+            request = self._service.registry.get_request(request_id)
+            if action == "approve":
+                self._service.approve_request(request, self.admin)
+            elif action == "reject":
+                reason = str(payload.get("reason", "")).strip()
+                self._service.reject_request(request, self.admin, reason)
+            elif action == "issue":
+                issue_date = max(date.today(), request.start_date)
+                self._service.issue_equipment(
+                    request, self.technician, issue_date
+                )
+            elif action == "return":
+                self._return_request(request, payload)
+            else:
+                raise ValidationError("Неизвестное действие")
+            return 200, self._request_view(request)
 
-    @staticmethod
-    def _parse_numbers(payload: dict):
-        try:
-            model_id = int(payload.get("model_id"))
-        except (TypeError, ValueError) as exc:
-            raise ValidationError("Выберите модель техники") from exc
-        try:
-            days = int(payload.get("days", 0))
-        except (TypeError, ValueError) as exc:
-            raise ValidationError("Срок аренды должен быть числом") from exc
-        if not 1 <= days <= 30:
-            raise ValidationError("Срок аренды должен быть от 1 до 30 суток")
-        return model_id, days
-
-    def _find_free_unit(self, model_id: int, start, end):
-        model = self._service.registry.get_model(model_id)
-        for unit in self._service.registry.available_units(model.id):
-            if not self._is_busy(unit, start, end):
-                return unit
-        raise NotAvailableError(
-            f"На выбранные даты нет свободных единиц модели «{model.name}»"
+    def _return_request(self, request, payload: dict) -> None:
+        issue = find_issue(self._service.registry, request.id)
+        if issue is None or not issue.is_open:
+            raise ValidationError("По заявке нет открытой выдачи")
+        condition = RETURN_MAP.get(
+            str(payload.get("condition", "good")).lower(),
+            ReturnCondition.GOOD,
         )
+        return_date = max(date.today(), issue.issue_date)
+        self._service.return_equipment(
+            issue, self.technician, return_date, condition
+        )
+
+    def _request_view(self, request) -> dict:
+        return request_view(request, self._service.registry)
+
+    def _find_free_units(self, model_id: int, start, end, quantity: int):
+        model = self._service.registry.get_model(model_id)
+        candidates = [
+            unit for unit in self._service.registry.available_units(model.id)
+            if not self._is_busy(unit, start, end)
+        ]
+        if len(candidates) < quantity:
+            total = len(self._service.registry.units_of_model(model.id))
+            raise NotAvailableError(
+                f"На выбранные даты свободно {len(candidates)} из {total} "
+                f"единиц модели «{model.name}», нужно {quantity}"
+            )
+        return candidates[:quantity]
 
     def _is_busy(self, unit, start, end) -> bool:
         return any(
